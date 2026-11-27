@@ -1,24 +1,20 @@
 {
   "seo": {
-    "title": "Bathrooms, Pools, Crazy Pave & More",
-    "description": "Quality tiling for every part of your home: bathrooms, kitchens, floors, pools and outdoor crazy pave. Call or email for a free quote."
+    "title": "Tiler for Bathrooms, Pools, Floors & Crazy Pave",
+    "description": "Local tiler for bathrooms, kitchens, floors, pools and outdoor crazy pave. Straight lines, level floors, lasting work. Free quotes: call or send photos."
   },
   "hero": {
-    "heading": "Every tile set",
-    "accent": "perfectly in its place",
-    "text": "Bathrooms, kitchens, floors, pools and outdoor crazy pave.",
-    "scenes": [
-      "bathroom",
-      "crazypave",
-      "pool",
-      "floor",
-      "hexagon"
+    "eyebrow": "Bathrooms · Pools · Floors · Outdoor",
+    "heading": "Tiling that",
+    "accent": "lines up",
+    "text": "Bathrooms, pools, floors and outdoor crazy pave, set straight, level and built to last.",
+    "image": "/images/projects/crazy-pave-1400.jpg",
+    "imageAlt": "Travertine crazy pave courtyard and steps",
+    "trust": [
+      "Free, no-obligation quotes",
+      "Send photos for a fast price",
+      "Servicing {area}"
     ]
-  },
-  "final": {
-    "heading": "Built to",
-    "accent": "last",
-    "text": "Get in touch for a free, no-obligation quote."
   },
   "services": {
     "eyebrow": "What we do",
@@ -54,6 +50,29 @@
         "title": "Repairs",
         "text": "Regrouting, cracked tiles and leaking showers.",
         "pattern": "hex"
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "How we work",
+    "heading": "Done properly,",
+    "accent": "step by step",
+    "steps": [
+      {
+        "title": "Set out",
+        "text": "We measure up and plan the layout so cuts land in the right places."
+      },
+      {
+        "title": "Lay",
+        "text": "Every tile goes down flat, level and fully bedded."
+      },
+      {
+        "title": "Grout",
+        "text": "Even, clean joints and neat silicone edges."
+      },
+      {
+        "title": "Seal",
+        "text": "Sealed where needed, cleaned up and handed over."
       }
     ]
   },

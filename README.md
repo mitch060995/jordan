@@ -1,9 +1,9 @@
-# Tiling website — Jordan McPherson
+# Align Tiling website (Jordan McPherson)
 
 Static site (HTML/CSS/JS, no build step).
 
 ```
-index.html      Home — scroll-driven "lay the floor" hero, services, CTA
+index.html      Home: job-photo hero with a one-off "set-out line", services, how-we-work demo, CTA
 projects.html   Past projects photo gallery (tap a photo to view full size)
 contact.html    Free-quote form with photo attachments (drag & drop, previews, auto-compression)
 css/styles.css  All styles
@@ -11,9 +11,8 @@ content/        ← all page wording, business details, services and projects (e
 admin/          Website admin (Decap CMS): index.html + config.yml
 js/config.js    Technical settings only (form endpoint, image CDN)
 js/content.js   Loads /content/*.json into the pages
-js/patterns.js  Canvas tile-pattern renderer (herringbone, subway, crazy pave, pool mosaic…)
-js/main.js      Nav, reveals, project photo viewer, hero scroll animation
-js/scenes.js    Hero tiling scenes (bathroom, crazy pave, pool, large format, hexagon) — one is picked at random each visit
+js/patterns.js  Canvas tile-pattern artwork for the service cards (herringbone, subway, crazy pave, pool mosaic…)
+js/main.js      Nav, reveals, project photo viewer, process demo, mobile call bar
 images/icons    Home-screen / browser icons (tile logo)
 images/projects Past-project photos (a ~700px and ~1400px wide copy of each)
 js/contact.js   Quote form logic
@@ -35,6 +34,10 @@ past projects with photo uploads. Each save commits to GitHub and Netlify republ
   and add the client's GitHub account as a collaborator on the repo. `admin/config.yml` already works with this.
 
 ## Before going live
+0. **Business name.** "Align Tiling" is already registered as a company (ALIGN TILING PTY LTD, QLD 4214) and
+   there's also Align Tiling Group Pty Ltd (TAS). Jordan should check with ASIC that he can register/trade under
+   it before buying domains or printing anything. If not, change the name in the admin (*Business details*),
+   in `site.webmanifest`, and in the fallback text of the `.html` files.
 1. **Business details** – fill in name, phone, email and area in the admin (*Business details*), or edit
    `content/settings.json`. Also update the name in `site.webmanifest` (home-screen label).
 2. **Quote form**
@@ -48,5 +51,3 @@ past projects with photo uploads. Each save commits to GitHub and Netlify republ
 ## Preview tricks
 - Run locally: `python -m http.server 5510` then open http://localhost:5510
 - Admin locally: also run `npx decap-server` in this folder, then open http://localhost:5510/admin/
-- `index.html?p=0.5` freezes the hero animation at 50% (handy for screenshots).
-- `index.html?scene=pool` forces a particular hero scene (`bathroom`, `crazypave`, `pool`, `floor`, `hexagon`).

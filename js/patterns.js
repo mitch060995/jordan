@@ -94,39 +94,41 @@
     },
 
     crazy(ctx, W, H, r, s) {
-      // Voronoi "crazy pave" — irregular natural stone pieces with grout joints
-      const pal = PALETTES.sandstone;
-      const scale = 2; // render at half-res then upscale for speed
-      const w = Math.ceil(W / scale), h = Math.ceil(H / scale);
-      const n = Math.max(18, Math.round((w * h) / (1800 * s * s / 4)));
-      const pts = [];
-      for (let i = 0; i < n; i++) pts.push([r() * w, r() * h, pick(pal.tones, r), r() * 0.1 - 0.05]);
-      const off = document.createElement("canvas");
-      off.width = w; off.height = h;
-      const octx = off.getContext("2d");
-      const img = octx.createImageData(w, h), d = img.data;
-      const groutC = hexRgb(pal.grout), gap = 1.6 * s;
-      const cols = pts.map((p) => hexRgb(p[2]));
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          let d1 = 1e9, d2 = 1e9, i1 = 0;
-          for (let i = 0; i < n; i++) {
-            const dx = pts[i][0] - x, dy = pts[i][1] - y, dd = dx * dx + dy * dy;
-            if (dd < d1) { d2 = d1; d1 = dd; i1 = i; } else if (dd < d2) d2 = dd;
-          }
-          const edge = Math.sqrt(d2) - Math.sqrt(d1);
-          const o = (y * w + x) * 4;
-          if (edge < gap) { d[o] = groutC[0]; d[o + 1] = groutC[1]; d[o + 2] = groutC[2]; }
-          else {
-            const c = cols[i1], k = 1 + pts[i1][3] + (Math.min(edge, 10) / 10) * 0.05 + (Math.random() - 0.5) * 0.06;
-            d[o] = c[0] * k; d[o + 1] = c[1] * k; d[o + 2] = c[2] * k;
-          }
-          d[o + 3] = 255;
+      // "Crazy pave": irregular natural stones (Voronoi cells drawn as polygons) with grout joints
+      const pal = PALETTES.sandstone, gap = 2.2 * s;
+      const cell = 70 * s, cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1, pts = [];
+      for (let j = 0; j < rows; j++)
+        for (let i = 0; i < cols; i++)
+          pts.push([(i + 0.15 + r() * 0.7) * cell - cell / 2, (j + 0.15 + r() * 0.7) * cell - cell / 2]);
+      ctx.fillStyle = pal.grout; ctx.fillRect(0, 0, W, H);
+      const clip = (poly, f) => {
+        const out = [];
+        for (let i = 0; i < poly.length; i++) {
+          const c = poly[i], p = poly[(i + poly.length - 1) % poly.length], fc = f(c), fp = f(p);
+          if (fc <= 0) { if (fp > 0) out.push(lerp2(p, c, fp / (fp - fc))); out.push(c); }
+          else if (fp <= 0) out.push(lerp2(p, c, fp / (fp - fc)));
         }
+        return out;
+      };
+      const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      for (const si of pts) {
+        let poly = [[-cell, -cell], [W + cell, -cell], [W + cell, H + cell], [-cell, H + cell]];
+        for (const sj of pts) {
+          if (sj === si) continue;
+          const nx = sj[0] - si[0], ny = sj[1] - si[1];
+          if (nx * nx + ny * ny > 9 * cell * cell) continue; // far stones can't share an edge
+          const len = Math.hypot(nx, ny);
+          const mx = (si[0] + sj[0]) / 2 - (nx / len) * gap / 2, my = (si[1] + sj[1]) / 2 - (ny / len) * gap / 2;
+          poly = clip(poly, (q) => (q[0] - mx) * nx + (q[1] - my) * ny);
+          if (poly.length < 3) break;
+        }
+        if (poly.length < 3) continue;
+        ctx.beginPath();
+        poly.forEach((q, k) => (k ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+        ctx.closePath();
+        ctx.fillStyle = shade(ctx, si[0] - cell / 2, si[1] - cell / 2, cell, cell, pick(pal.tones, r), r);
+        ctx.fill();
       }
-      octx.putImageData(img, 0, 0);
-      ctx.imageSmoothingEnabled = true;
-      ctx.drawImage(off, 0, 0, W, H);
     },
 
     pool(ctx, W, H, r, s) {

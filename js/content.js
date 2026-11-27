@@ -96,6 +96,55 @@
     });
   }
 
+  // Short lists of plain lines (e.g. the trust points under the hero)
+  function renderLines(box, list) {
+    if (!box || !Array.isArray(list)) return;
+    box.innerHTML = "";
+    list.forEach((line) => box.appendChild(el("li", null, fill(line))));
+  }
+
+  // Numbered steps (How we work)
+  function renderSteps(box, list) {
+    if (!box || !Array.isArray(list) || !list.length) return;
+    box.innerHTML = "";
+    list.forEach((st, i) => {
+      const li = el("li");
+      const body = el("div");
+      body.append(el("h3", null, st.title || ""), el("p", null, st.text || ""));
+      li.append(el("span", "n", String(i + 1).padStart(2, "0")), body);
+      box.appendChild(li);
+    });
+  }
+
+  // {area}, {phone}, {name} in any text are replaced with the business details
+  const fill = (t) => String(t).replace(/\{(area|phone|name|email)\}/g, (_, k) => S[k] || "");
+
+  // Structured data so Google understands the business (kept in sync with Business details)
+  function addSchema() {
+    if (!S.name || document.getElementById("ld-business")) return;
+    const base = location.origin + location.pathname.replace(/[^/]*$/, "");
+    const data = {
+      "@context": "https://schema.org",
+      "@type": ["HomeAndConstructionBusiness", "LocalBusiness"],
+      name: S.name,
+      url: base,
+      telephone: S.phone,
+      email: S.email,
+      image: base + "images/projects/crazy-pave-1400.jpg",
+      logo: base + "images/icons/icon-512.png",
+      areaServed: S.area,
+      priceRange: "$$",
+      makesOffer: ["Bathroom tiling", "Pool tiling", "Outdoor & crazy pave", "Floor tiling", "Kitchen & laundry splashbacks", "Tile repairs & regrouting"]
+        .map((n) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n } })),
+    };
+    if (S.abn) data.identifier = { "@type": "PropertyValue", name: "ABN", value: S.abn };
+    const tag = document.createElement("script");
+    tag.type = "application/ld+json";
+    tag.id = "ld-business";
+    tag.textContent = JSON.stringify(data);
+    document.head.appendChild(tag);
+  }
+
   function renderJobTypes(list) {
     const box = document.querySelector(".chips");
     if (!box || !Array.isArray(list) || !list.length) return;
@@ -114,10 +163,24 @@
   /* ---------- Fill the page ---------- */
   function apply(settings, data) {
     if (settings) Object.assign(S, settings);
-    if (!data) return;
+    if (!data) { if (page === "home") addSchema(); return; }
     document.querySelectorAll("[data-c]").forEach((node) => {
       const v = get(data, node.dataset.c);
-      if (typeof v === "string") node.textContent = v;
+      if (typeof v === "string") node.textContent = fill(v);
+    });
+    document.querySelectorAll("img[data-img]").forEach((img) => {
+      const src = get(data, img.dataset.img);
+      if (typeof src === "string" && src) {
+        img.removeAttribute("srcset");
+        setPhoto(img, src, 1000);
+      }
+      const alt = img.dataset.alt && get(data, img.dataset.alt);
+      if (typeof alt === "string") img.alt = alt;
+    });
+    document.querySelectorAll("[data-list]").forEach((box) => {
+      const list = get(data, box.dataset.list);
+      if (box.classList.contains("steps")) renderSteps(box, list);
+      else renderLines(box, list);
     });
     if (data.seo) {
       if (data.seo.title) document.title = `${S.name || ""} | ${data.seo.title}`;
@@ -126,7 +189,7 @@
     }
     if (page === "home") {
       renderServices(get(data, "services.items"));
-      S.heroScenes = get(data, "hero.scenes");
+      addSchema();
     }
     if (page === "projects") renderProjects(data.items);
     if (page === "contact") renderJobTypes(data.jobTypes);
