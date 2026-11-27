@@ -245,12 +245,15 @@
   const names = Object.keys(SCENES);
 
   // Random scene each visit, never the same one twice in a row. ?scene=pool forces one.
-  function choose() {
+  // `allowed` = the scenes switched on in the admin (all of them if none are chosen)
+  function choose(allowed) {
     let forced = null, last = null;
     try { forced = new URLSearchParams(location.search).get("scene"); } catch (e) {}
     if (forced && SCENES[forced]) return forced;
     try { last = localStorage.getItem("heroScene"); } catch (e) {}
-    const options = names.filter((n) => n !== last);
+    const pool = Array.isArray(allowed) ? allowed.filter((n) => SCENES[n]) : [];
+    const list = pool.length ? pool : names;
+    const options = list.length > 1 ? list.filter((n) => n !== last) : list;
     const name = options[Math.floor(Math.random() * options.length)];
     try { localStorage.setItem("heroScene", name); } catch (e) {}
     return name;

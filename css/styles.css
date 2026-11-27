@@ -3,21 +3,22 @@
    ========================================================= */
 :root {
   /* Colour theme — every colour on the site comes from these */
-  --ink: #16191d;            /* page background */
-  --ink-rgb: 22, 25, 29;
-  --ink-2: #1e2227;          /* cards / panels */
-  --ink-3: #282d33;
-  --bone: #f1f3f4;           /* main text */
-  --bone-rgb: 241, 243, 244;
-  --bone-2: #c9ced3;         /* secondary text */
-  --muted: #8a9199;
-  --clay: #c4e538;           /* accent (buttons, highlights) */
-  --clay-rgb: 196, 229, 56;
-  --clay-2: #d6f25c;         /* accent hover / eyebrow text */
-  --glow: #232a31;           /* glow under the hero floor */
-  --bed-color: #2f353c;      /* screed under the tiles */
+  --ink: #f3f0eb;            /* page background */
+  --ink-rgb: 243, 240, 235;
+  --ink-2: #ebe6df;          /* cards / panels */
+  --ink-3: #dfd9d0;
+  --bone: #23211e;           /* main text */
+  --bone-rgb: 35, 33, 30;
+  --bone-2: #57524b;         /* secondary text */
+  --muted: #8a8379;
+  --clay: #2f2c28;           /* accent (buttons, highlights) */
+  --clay-rgb: 47, 44, 40;
+  --clay-2: #6f6255;
+  --mark: #b8a58c;           /* logo corner tile */         /* accent hover / eyebrow text */
+  --glow: #e3ddd3;           /* glow under the hero floor */
+  --bed-color: #c9c2b7;      /* screed under the tiles */
   --grout-color: #c9ced3;
-  --text-shadow: rgba(0, 0, 0, 0.6);
+  --text-shadow: rgba(243, 240, 235, 0.85);
   --aqua: #5fb8c4;
   --beam: #39ff6a;           /* laser level line */
   --beam-rgb: 57, 255, 106;
@@ -135,7 +136,7 @@ em.serif, .serif {
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
 .brand-mark { width: 32px; height: 32px; flex: none; }
 .brand-mark rect { fill: var(--bone); }
-.brand-mark rect:last-child { fill: var(--clay); }
+.brand-mark rect:last-child { fill: var(--mark); }
 .brand-name {
   font-family: var(--display);
   font-stretch: 75%;
@@ -178,7 +179,7 @@ em.serif, .serif {
 /* =========================================================
    HERO — "laying the floor" scroll animation
    ========================================================= */
-.lay { position: relative; height: 420vh; }
+.lay { position: relative; height: 300vh; }
 .lay-stage {
   position: sticky;
   top: 0;
@@ -214,7 +215,7 @@ em.serif, .serif {
   background: var(--bed-color);
   opacity: var(--bed, 0);
   transform: translateZ(-1px);
-  box-shadow: 0 60px 120px rgba(0,0,0,.6);
+  box-shadow: 0 40px 90px rgba(60,50,40,.22);
 }
 .floor::after { /* grout colour fill */
   content: "";
@@ -249,7 +250,7 @@ em.serif, .serif {
   top: 50%;
   height: 2px;
   background: var(--beam);
-  box-shadow: 0 0 12px 2px rgba(var(--beam-rgb),.7), 0 0 40px 6px rgba(var(--beam-rgb),.25);
+  box-shadow: 0 0 6px 1px rgba(var(--beam-rgb),.55);
   opacity: 0;
   pointer-events: none;
   z-index: 3;
@@ -365,9 +366,10 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
   flex-direction: column;
   transition: transform .35s ease, border-color .35s ease;
 }
-.service:hover { transform: translateY(-6px); border-color: rgba(var(--clay-rgb),.6); }
+.service:hover { transform: translateY(-3px); border-color: rgba(var(--clay-rgb),.6); }
+.service .art img { width: 100%; height: 150px; object-fit: cover; display: block; transition: transform .6s ease; }
 .service canvas { width: 100%; height: 150px; display: block; transition: transform .6s ease; }
-.service:hover canvas { transform: scale(1.06); }
+.service:hover canvas, .service:hover .art img { transform: scale(1.03); }
 .service .art { overflow: hidden; position: relative; }
 .service .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, var(--ink-2)); }
 .service .body { padding: 18px 22px 24px; }
@@ -385,7 +387,7 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
   border-radius: var(--radius); overflow: hidden; background: var(--ink);
 }
 .project-img img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s ease; }
-.project-img:hover img { transform: scale(1.03); }
+.project-img:hover img { transform: scale(1.015); }
 .project-img:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 .project figcaption { padding-top: 16px; }
 .project h3 { margin: 8px 0 6px; }
@@ -427,7 +429,7 @@ footer a { color: var(--bone-2); text-decoration: none; }
 footer a:hover { color: var(--clay-2); }
 
 /* ---------- Reveal ---------- */
-.reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
 .reveal.in { opacity: 1; transform: none; }
 .reveal[data-delay="1"] { transition-delay: .1s; }
 .reveal[data-delay="2"] { transition-delay: .2s; }

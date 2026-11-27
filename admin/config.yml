@@ -1,0 +1,170 @@
+# ------------------------------------------------------------------
+# Website admin (Decap CMS) — open /admin on the live site to edit.
+#
+# LOGIN: currently GitHub login (the editor needs a GitHub account with
+# write access to the repo, and Netlify's GitHub OAuth provider must be
+# switched on). To let the client log in with email + password instead,
+# create a free DecapBridge site (decapbridge.com) and replace the
+# `backend:` block below with the one it generates.
+#
+# LOCAL TESTING: run `npx decap-server` in the project folder, start the
+# site, then open http://localhost:5510/admin/
+# ------------------------------------------------------------------
+backend:
+  name: github
+  repo: mitch060995/jordan
+  branch: main
+  commit_messages:
+    update: "Update {{slug}} via website admin"
+    uploadMedia: "Upload {{path}} via website admin"
+    deleteMedia: "Delete {{path}} via website admin"
+
+local_backend: true
+publish_mode: simple
+logo_url: /images/icons/icon-512.png
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: pages
+    label: Website
+    editor: { preview: false }
+    files:
+      # ---------------- Business details ----------------
+      - name: settings
+        label: Business details
+        file: content/settings.json
+        fields:
+          - { name: name, label: Business name, widget: string }
+          - { name: phone, label: Phone number, widget: string }
+          - { name: email, label: Email address, widget: string }
+          - { name: area, label: Service area, widget: string, hint: "e.g. Brisbane & the Gold Coast" }
+          - { name: abn, label: ABN, widget: string, required: false, hint: "Leave blank to hide" }
+
+      # ---------------- Home page ----------------
+      - name: home
+        label: Home page
+        file: content/home.json
+        fields:
+          - label: Search engine listing
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title, widget: string }
+              - { name: description, label: Description, widget: text }
+          - label: Opening animation
+            name: hero
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: accent, label: "Heading (italic part)", widget: string }
+              - { name: text, label: Text under heading, widget: string }
+              - label: "Tiling scenes (one is picked at random on each visit)"
+                name: scenes
+                widget: select
+                multiple: true
+                min: 1
+                options:
+                  - { label: "Bathroom (white subway)", value: bathroom }
+                  - { label: "Crazy pave (travertine)", value: crazypave }
+                  - { label: Pool mosaic, value: pool }
+                  - { label: Large format floor, value: floor }
+                  - { label: Hexagon ensuite floor, value: hexagon }
+          - label: End of animation
+            name: final
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: accent, label: "Heading (italic part)", widget: string }
+              - { name: text, label: Text, widget: string }
+          - label: Services
+            name: services
+            widget: object
+            fields:
+              - { name: eyebrow, label: Small label, widget: string }
+              - { name: heading, label: Heading, widget: string }
+              - { name: accent, label: "Heading (italic part)", widget: string }
+              - label: Service cards
+                name: items
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { name: title, label: Title, widget: string }
+                  - { name: text, label: Description, widget: string }
+                  - label: Tile pattern artwork
+                    name: pattern
+                    widget: select
+                    default: subway
+                    options:
+                      - { label: Subway, value: subway }
+                      - { label: Pool mosaic, value: pool }
+                      - { label: Crazy pave, value: crazy }
+                      - { label: Large format marble, value: large }
+                      - { label: Herringbone, value: herringbone }
+                      - { label: Hexagon, value: hex }
+                      - { label: Basketweave, value: basket }
+                      - { label: Stack bond slate, value: slate }
+                  - { name: image, label: "Photo (optional, replaces the pattern artwork)", widget: image, required: false }
+          - label: "Call to action (bottom of page)"
+            name: cta
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: accent, label: "Heading (italic part)", widget: string }
+              - { name: text, label: Text, widget: string }
+
+      # ---------------- Past projects ----------------
+      - name: projects
+        label: Past projects
+        file: content/projects.json
+        fields:
+          - label: Search engine listing
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title, widget: string }
+              - { name: description, label: Description, widget: text }
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: heading, label: Heading, widget: string }
+          - { name: accent, label: "Heading (italic part)", widget: string }
+          - { name: intro, label: Intro text, widget: string }
+          - label: "Projects (drag to reorder, the first one shows first)"
+            name: items
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: image, label: Photo, widget: image }
+              - { name: title, label: Title, widget: string }
+              - { name: category, label: Category, widget: string, required: false, hint: "e.g. Bathroom, Pool, Outdoor" }
+              - { name: description, label: Description, widget: text, required: false }
+              - { name: alt, label: "Photo description (for screen readers)", widget: string, required: false }
+          - label: "Call to action (bottom of page)"
+            name: cta
+            widget: object
+            fields:
+              - { name: heading, label: Heading, widget: string }
+              - { name: accent, label: "Heading (italic part)", widget: string }
+              - { name: text, label: Text, widget: string }
+
+      # ---------------- Contact page ----------------
+      - name: contact
+        label: Contact page
+        file: content/contact.json
+        fields:
+          - label: Search engine listing
+            name: seo
+            widget: object
+            collapsed: true
+            fields:
+              - { name: title, label: Page title, widget: string }
+              - { name: description, label: Description, widget: text }
+          - { name: eyebrow, label: Small label, widget: string }
+          - { name: heading, label: Heading, widget: string }
+          - { name: accent, label: "Heading (italic part)", widget: string }
+          - { name: intro, label: Intro text, widget: string }
+          - { name: jobTypes, label: Job types on the quote form, widget: list, field: { name: type, label: Job type, widget: string } }
+          - { name: successHeading, label: "Message after sending: heading", widget: string }
+          - { name: successText, label: "Message after sending: text", widget: string }

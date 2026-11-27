@@ -1,7 +1,7 @@
 /* =========================================================
    Shared site behaviour + the index "lay the floor" scroll scene
    ========================================================= */
-(function () {
+(window.contentReady || Promise.resolve()).then(function () {
   const S = window.SITE || {};
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -16,7 +16,6 @@
   document.querySelectorAll("[data-abn]").forEach((el) => {
     if (S.abn) el.textContent = "ABN " + S.abn; else el.remove();
   });
-  if (S.name) document.title = document.title.replace(/^[^|–—]+/, S.name + " ");
   document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
   /* ---------- Nav ---------- */
@@ -68,6 +67,7 @@
     const img = box.querySelector("img");
     document.querySelectorAll("[data-full]").forEach((btn) =>
       btn.addEventListener("click", () => {
+        img.onerror = () => { img.onerror = null; img.src = btn.dataset.original || btn.dataset.full; };
         img.src = btn.dataset.full;
         img.alt = btn.querySelector("img").alt;
         box.showModal();
@@ -91,7 +91,7 @@
   const steps = [...lay.querySelectorAll(".lay-steps li")];
 
   // A different tiling job each visit (bathroom, crazy pave, pool…) — see scenes.js
-  const sceneName = window.TileScenes.choose();
+  const sceneName = window.TileScenes.choose(S.heroScenes);
   const seed = Math.floor(Math.random() * 1e9);
   let tiles = [], layoutKey = "";
 
@@ -120,12 +120,12 @@
       return {
         el,
         start: 0.12 + order * 0.32 + rand() * 0.04,
-        dx: side * (150 + rand() * 450),
-        dy: -250 - rand() * 400,
-        dz: 120 + rand() * 280,
-        rx: (rand() - 0.5) * 160,
-        ry: (rand() - 0.5) * 160,
-        rz: (rand() - 0.5) * 220,
+        dx: side * (10 + rand() * 40),
+        dy: -60 - rand() * 90,
+        dz: 30 + rand() * 60,
+        rx: (rand() - 0.5) * 12,
+        ry: (rand() - 0.5) * 12,
+        rz: (rand() - 0.5) * 16,
       };
     });
     return true;
@@ -154,13 +154,13 @@
     // Intro headline lifts away
     const ip = range(p, 0.02, 0.16);
     intro.style.opacity = 1 - ip;
-    intro.style.transform = `translateY(${-ip * 80}px) scale(${1 - ip * 0.08})`;
+    intro.style.transform = `translateY(${-ip * 30}px)`;
 
     // Floor tilt: starts as a perspective floor, rises to face the viewer at the end
     const tilt = easeInOut(range(p, 0.72, 0.92));
     const narrow = layoutKey === "m";
-    const rx = lerp(58, 0, tilt), rz = lerp(narrow ? -10 : -18, 0, tilt);
-    const sc = lerp(narrow ? 0.8 : 0.86, 1.15, tilt);
+    const rx = lerp(42, 0, tilt), rz = lerp(narrow ? -4 : -7, 0, tilt);
+    const sc = lerp(narrow ? 0.84 : 0.9, 1.12, tilt);
     const ty = lerp(3, 0, tilt);
     floor.style.transform = `translateY(${ty}vh) rotateX(${rx}deg) rotateZ(${rz}deg) scale(${sc})`;
 
@@ -169,14 +169,14 @@
     floor.style.setProperty("--bed", bed);
     const lz = range(p, 0.06, 0.5);
     const laserOn = lz > 0 && lz < 1 ? Math.sin(lz * Math.PI) : 0;
-    laserH.style.opacity = laserOn;
-    laserV.style.opacity = laserOn;
+    laserH.style.opacity = laserOn * 0.7;
+    laserV.style.opacity = laserOn * 0.7;
     laserH.style.top = lerp(8, 92, easeInOut(range(p, 0.06, 0.3))) + "%";
     laserV.style.left = lerp(6, 94, easeInOut(range(p, 0.1, 0.34))) + "%";
 
     // Tiles fly in
     for (const t of tiles) {
-      const k = easeOut(range(p, t.start, t.start + 0.12));
+      const k = easeOut(range(p, t.start, t.start + 0.16));
       const inv = 1 - k;
       if (k >= 1) {
         if (t.done !== true) { t.el.style.transform = "none"; t.el.style.opacity = 1; t.done = true; }
@@ -198,7 +198,7 @@
     // Final message
     const fp = easeOut(range(p, 0.86, 0.97));
     final.style.opacity = fp;
-    final.style.transform = `translateY(${(1 - fp) * 40}px)`;
+    final.style.transform = `translateY(${(1 - fp) * 16}px)`;
     final.classList.toggle("live", fp > 0.6);
     shade.style.opacity = fp;
 
@@ -212,4 +212,4 @@
   render();
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", () => { build(); lastP = -1; request(); });
-})();
+});

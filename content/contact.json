@@ -1,0 +1,23 @@
+{
+  "seo": {
+    "title": "Free Quote & Contact",
+    "description": "Request a free tiling quote. Tell us about your bathroom, kitchen, pool or outdoor job and attach a few photos."
+  },
+  "eyebrow": "Contact us",
+  "heading": "Get a",
+  "accent": "free quote",
+  "intro": "Tell us about the job and add a few photos. We'll get back to you quickly.",
+  "jobTypes": [
+    "Bathroom / ensuite",
+    "Kitchen / splashback",
+    "Floors",
+    "Pool / spa",
+    "Outdoor / crazy pave",
+    "Laundry",
+    "Feature wall",
+    "Repairs / regrout",
+    "Something else"
+  ],
+  "successHeading": "Request received!",
+  "successText": "Thanks! We'll be in touch shortly."
+}

@@ -1,0 +1,24 @@
+{
+  "seo": {
+    "title": "Past Projects",
+    "description": "Photos of recent tiling jobs: bathrooms, pools, floors and outdoor crazy pave."
+  },
+  "eyebrow": "Past projects",
+  "heading": "Our",
+  "accent": "work",
+  "intro": "A few recent jobs. Tap a photo to see it full size.",
+  "items": [
+    {
+      "title": "Travertine crazy pave",
+      "category": "Outdoor",
+      "description": "An outdoor entertaining area and steps, hand-fitted in natural travertine.",
+      "image": "/images/projects/crazy-pave-1400.jpg",
+      "alt": "Travertine crazy pave courtyard and steps with light grout joints"
+    }
+  ],
+  "cta": {
+    "heading": "Want something",
+    "accent": "like this?",
+    "text": "Call, email or send us a few photos for a free quote."
+  }
+}

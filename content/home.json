@@ -1,0 +1,65 @@
+{
+  "seo": {
+    "title": "Bathrooms, Pools, Crazy Pave & More",
+    "description": "Quality tiling for every part of your home: bathrooms, kitchens, floors, pools and outdoor crazy pave. Call or email for a free quote."
+  },
+  "hero": {
+    "heading": "Every tile set",
+    "accent": "perfectly in its place",
+    "text": "Bathrooms, kitchens, floors, pools and outdoor crazy pave.",
+    "scenes": [
+      "bathroom",
+      "crazypave",
+      "pool",
+      "floor",
+      "hexagon"
+    ]
+  },
+  "final": {
+    "heading": "Built to",
+    "accent": "last",
+    "text": "Get in touch for a free, no-obligation quote."
+  },
+  "services": {
+    "eyebrow": "What we do",
+    "heading": "Every surface,",
+    "accent": "inside & out",
+    "items": [
+      {
+        "title": "Bathrooms",
+        "text": "Full renovations, showers and waterproofing.",
+        "pattern": "subway"
+      },
+      {
+        "title": "Pools",
+        "text": "Waterline, mosaics, coping and surrounds.",
+        "pattern": "pool"
+      },
+      {
+        "title": "Outdoor & crazy pave",
+        "text": "Patios, paths, steps and alfresco areas.",
+        "pattern": "crazy"
+      },
+      {
+        "title": "Floors",
+        "text": "Living areas, large format tiles and stone.",
+        "pattern": "large"
+      },
+      {
+        "title": "Kitchens & laundries",
+        "text": "Splashbacks in any pattern you like.",
+        "pattern": "herringbone"
+      },
+      {
+        "title": "Repairs",
+        "text": "Regrouting, cracked tiles and leaking showers.",
+        "pattern": "hex"
+      }
+    ]
+  },
+  "cta": {
+    "heading": "Got a job",
+    "accent": "in mind?",
+    "text": "Call, email or send us a few photos for a free quote."
+  }
+}

@@ -7,7 +7,10 @@ index.html      Home — scroll-driven "lay the floor" hero, services, CTA
 projects.html   Past projects photo gallery (tap a photo to view full size)
 contact.html    Free-quote form with photo attachments (drag & drop, previews, auto-compression)
 css/styles.css  All styles
-js/config.js    ← business name, phone, email, service area, ABN, form endpoint
+content/        ← all page wording, business details, services and projects (edited via /admin)
+admin/          Website admin (Decap CMS): index.html + config.yml
+js/config.js    Technical settings only (form endpoint, image CDN)
+js/content.js   Loads /content/*.json into the pages
 js/patterns.js  Canvas tile-pattern renderer (herringbone, subway, crazy pave, pool mosaic…)
 js/main.js      Nav, reveals, project photo viewer, hero scroll animation
 js/scenes.js    Hero tiling scenes (bathroom, crazy pave, pool, large format, hexagon) — one is picked at random each visit
@@ -16,20 +19,34 @@ images/projects Past-project photos (a ~700px and ~1400px wide copy of each)
 js/contact.js   Quote form logic
 ```
 
+## Website admin (/admin)
+The client logs in at `https://<the-site>/admin` and can change business details, every page's
+wording, the services cards, which animation scenes show, the quote-form job types, and add/remove/reorder
+past projects with photo uploads. Each save commits to GitHub and Netlify republishes in about a minute.
+
+**One-time setup (needs the site on Netlify, connected to this GitHub repo):**
+
+- **Option A: email & password login (best for the client).** Create a free account at
+  [decapbridge.com](https://decapbridge.com), add a site for `mitch060995/jordan` (it asks for a GitHub
+  fine-grained token with *Contents: read & write* on this repo), then replace the `backend:` block in
+  `admin/config.yml` with the one DecapBridge generates and invite the client by email.
+- **Option B: GitHub login.** Create a GitHub OAuth app (callback URL `https://api.netlify.com/auth/done`),
+  add it in Netlify under *Site configuration → Access & security → OAuth → Install provider → GitHub*,
+  and add the client's GitHub account as a collaborator on the repo. `admin/config.yml` already works with this.
+
 ## Before going live
-1. **Business details** – edit `js/config.js`. The name also appears as fallback text in the HTML
-   `<title>` tags and markup, so do a find & replace of `McPherson Tiling` across the `.html` files and `site.webmanifest` too.
+1. **Business details** – fill in name, phone, email and area in the admin (*Business details*), or edit
+   `content/settings.json`. Also update the name in `site.webmanifest` (home-screen label).
 2. **Quote form**
-   - **Netlify (easiest):** drag the folder into Netlify. Forms are detected automatically
-     (`data-netlify="true"`), and photos arrive with each submission. In Netlify → Forms → Notifications,
-     add an email notification to Jordan's address.
+   - **Netlify:** forms are detected automatically (`data-netlify="true"`), and photos arrive with each
+     submission. In Netlify → Forms → Notifications, add an email notification to Jordan's address.
    - **Other host:** create a form endpoint (Formspree, Basin, etc. — file uploads need a plan that supports
-     them) and paste the URL into `formEndpoint` in `config.js`.
+     them) and paste the URL into `formEndpoint` in `js/config.js`.
    - If sending ever fails, the visitor is offered a pre-filled email to the business instead.
-3. **Adding a project** – save a ~700px and ~1400px wide JPG into `images/projects/`, then in `projects.html`
-   copy the `<figure class="project">` block and update the image paths and caption.
+3. **Photos** – uploaded photos are resized on the fly by Netlify's image CDN, so full-size phone photos are fine.
 
 ## Preview tricks
 - Run locally: `python -m http.server 5510` then open http://localhost:5510
+- Admin locally: also run `npx decap-server` in this folder, then open http://localhost:5510/admin/
 - `index.html?p=0.5` freezes the hero animation at 50% (handy for screenshots).
 - `index.html?scene=pool` forces a particular hero scene (`bathroom`, `crazypave`, `pool`, `floor`, `hexagon`).
