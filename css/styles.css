@@ -132,21 +132,9 @@ em.serif, .serif {
   border-color: var(--line);
 }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 16px; }
-.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; min-width: 0; }
-.brand-mark { width: 36px; height: 32px; flex: none; }
-.brand-mark rect { fill: var(--bone); }
-.brand-mark .lvl { fill: var(--mark); }
-.brand-name {
-  font-family: var(--display);
-  font-stretch: 75%;
-  font-weight: 800;
-  font-size: 1.35rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
+.brand { display: flex; align-items: center; text-decoration: none; min-width: 0; }
+.brand-logo { display: block; height: 54px; width: auto; }
+@media (max-width: 480px) { .brand-logo { height: 46px; } }
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links a { text-decoration: none; font-size: 0.92rem; color: var(--bone-2); }
 .nav-links a:hover { color: var(--bone); }
