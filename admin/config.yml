@@ -1,11 +1,9 @@
 # ------------------------------------------------------------------
 # Website admin (Decap CMS) — open /admin on the live site to edit.
 #
-# LOGIN: currently GitHub login (the editor needs a GitHub account with
-# write access to the repo, and Netlify's GitHub OAuth provider must be
-# switched on). To let the client log in with email + password instead,
-# create a free DecapBridge site (decapbridge.com) and replace the
-# `backend:` block below with the one it generates.
+# LOGIN: replace the `backend:` block below with the one DecapBridge
+# (decapbridge.com) generates, so the client logs in with email + password.
+# Until then this GitHub block only works for local testing.
 #
 # LOCAL TESTING: run `npx decap-server` in the project folder, start the
 # site, then open http://localhost:5510/admin/

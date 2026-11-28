@@ -4,11 +4,13 @@
    through the admin at /admin — not here.
    ------------------------------------------------------------------ */
 window.SITE = {
-  // Where the quote form is sent.
-  //  - Hosting on Netlify: leave as "/" (Netlify Forms captures it, photos included).
-  //  - Using Formspree/another service: paste its endpoint URL here.
-  formEndpoint: "/",
+  // Where the quote form is sent: the Cloudflare function in /functions/api/quote.js,
+  // which emails each request (photos attached) to Jordan through Resend.
+  formEndpoint: "/api/quote",
 
-  // Resize uploaded photos on the fly with Netlify's free image CDN (ignored when previewing locally)
-  imageCdn: true
+  // Resize photos on the fly so phones don't download full-size uploads.
+  //  false        – serve photos as they are (works everywhere)
+  //  "cloudflare" – use Cloudflare Image Transformations; switch on only after the custom domain is
+  //                 added and Images → Transformations is enabled for it in the Cloudflare dashboard
+  imageCdn: false
 };

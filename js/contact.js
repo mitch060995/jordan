@@ -85,7 +85,6 @@
       return;
     }
     const data = new FormData(form);
-    data.delete("photo1");
     for (let i = 0; i < MAX_FILES; i++) data.delete("photo" + (i + 1));
     photos.forEach((p, i) => data.append("photo" + (i + 1), p.blob, p.name));
     // Collapse multi-select job types into one readable line
@@ -97,7 +96,7 @@
     submit.classList.add("busy");
     submit.querySelector(".label-text").textContent = "Sending…";
     try {
-      const res = await fetch(S.formEndpoint || "/", { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const res = await fetch(S.formEndpoint || "/api/quote", { method: "POST", body: data, headers: { Accept: "application/json" } });
       if (!res.ok) throw new Error("HTTP " + res.status);
       form.style.display = "none";
       success.classList.add("show");

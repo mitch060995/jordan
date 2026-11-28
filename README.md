@@ -9,7 +9,8 @@ contact.html    Free-quote form with photo attachments (drag & drop, previews, a
 css/styles.css  All styles
 content/        ← all page wording, business details, services and projects (edited via /admin)
 admin/          Website admin (Decap CMS): index.html + config.yml
-js/config.js    Technical settings only (form endpoint, image CDN)
+js/config.js    Technical settings only (form endpoint, image resizing)
+functions/      Cloudflare Pages Function: api/quote.js emails quote requests via Resend
 js/content.js   Loads /content/*.json into the pages
 js/patterns.js  Canvas tile-pattern artwork for the service cards (herringbone, subway, crazy pave, pool mosaic…)
 js/main.js      Nav, reveals, project photo viewer, process demo, mobile call bar
@@ -21,17 +22,28 @@ js/contact.js   Quote form logic
 ## Website admin (/admin)
 The client logs in at `https://<the-site>/admin` and can change business details, every page's
 wording, the services cards, which animation scenes show, the quote-form job types, and add/remove/reorder
-past projects with photo uploads. Each save commits to GitHub and Netlify republishes in about a minute.
+past projects with photo uploads. Each save commits to GitHub and Cloudflare Pages republishes in about a minute.
 
-**One-time setup (needs the site on Netlify, connected to this GitHub repo):**
+**One-time setup:**
 
-- **Option A: email & password login (best for the client).** Create a free account at
+- Create a free account at
   [decapbridge.com](https://decapbridge.com), add a site for `mitch060995/jordan` (it asks for a GitHub
   fine-grained token with *Contents: read & write* on this repo), then replace the `backend:` block in
   `admin/config.yml` with the one DecapBridge generates and invite the client by email.
-- **Option B: GitHub login.** Create a GitHub OAuth app (callback URL `https://api.netlify.com/auth/done`),
-  add it in Netlify under *Site configuration → Access & security → OAuth → Install provider → GitHub*,
-  and add the client's GitHub account as a collaborator on the repo. `admin/config.yml` already works with this.
+
+## Hosting (Cloudflare Pages)
+1. Cloudflare → *Workers & Pages* → *Create* → *Pages* → *Connect to Git* → pick `mitch060995/jordan`.
+2. Build settings: framework preset **None**, build command **empty**, build output directory **`/`**.
+   The `functions/` folder is picked up automatically (it powers the quote form at `/api/quote`).
+3. *Settings → Variables and Secrets* (Production), then redeploy:
+   - `RESEND_API_KEY` (type **Secret**): an API key from resend.com (*API Keys → Create*, "Sending access").
+   - `QUOTE_TO`: the email that should receive quotes.
+   - `QUOTE_FROM`: e.g. `Align Tiling website <quotes@aligntiling.com.au>`. The domain must be verified in
+     Resend (*Domains → Add*, then add the DNS records it shows; one click if the domain is on Cloudflare).
+     Until then leave it unset: Resend's test sender only delivers to your own Resend login email.
+4. Custom domain: *Custom domains → Set up a domain*.
+5. Optional, after the domain is live: Cloudflare dashboard → the domain → *Images → Transformations* →
+   enable, then set `imageCdn: "cloudflare"` in `js/config.js` so photos are resized for phones.
 
 ## Before going live
 0. **Business name.** "Align Tiling" is already registered as a company (ALIGN TILING PTY LTD, QLD 4214) and
@@ -41,12 +53,9 @@ past projects with photo uploads. Each save commits to GitHub and Netlify republ
 1. **Business details** – fill in name, phone, email and area in the admin (*Business details*), or edit
    `content/settings.json`. Also update the name in `site.webmanifest` (home-screen label).
 2. **Quote form**
-   - **Netlify:** forms are detected automatically (`data-netlify="true"`), and photos arrive with each
-     submission. In Netlify → Forms → Notifications, add an email notification to Jordan's address.
-   - **Other host:** create a form endpoint (Formspree, Basin, etc. — file uploads need a plan that supports
-     them) and paste the URL into `formEndpoint` in `js/config.js`.
+   - Each request is emailed to `QUOTE_TO` with the photos attached; replying goes straight to the customer.
    - If sending ever fails, the visitor is offered a pre-filled email to the business instead.
-3. **Photos** – uploaded photos are resized on the fly by Netlify's image CDN, so full-size phone photos are fine.
+3. **Photos** – full-size phone photos work, but turn on Cloudflare resizing (Hosting step 5) so pages stay fast.
 
 ## Preview tricks
 - Run locally: `python -m http.server 5510` then open http://localhost:5510

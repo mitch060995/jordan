@@ -50,8 +50,7 @@
     <section class="wrap contact-grid">
       <!-- ================= QUOTE FORM ================= -->
       <div class="form reveal">
-        <form id="quote-form" name="quote" method="POST" enctype="multipart/form-data" data-netlify="true" netlify-honeypot="company" novalidate>
-          <input type="hidden" name="form-name" value="quote" />
+        <form id="quote-form" name="quote" method="POST" action="/api/quote" enctype="multipart/form-data" novalidate>
           <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
 
           <div class="form-row two">
@@ -112,12 +111,6 @@
               <div class="thumbs" id="thumbs"></div>
               <p class="file-note" id="file-note" aria-live="polite"></p>
             </div>
-          </div>
-
-          <!-- Hidden fields so form services (e.g. Netlify) register the photo slots -->
-          <div hidden>
-            <input type="file" name="photo1" /><input type="file" name="photo2" /><input type="file" name="photo3" />
-            <input type="file" name="photo4" /><input type="file" name="photo5" /><input type="file" name="photo6" />
           </div>
 
           <div class="form-foot">

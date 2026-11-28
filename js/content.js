@@ -14,13 +14,13 @@
 
   const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
 
-  // Photo URL, resized by Netlify's image CDN when live (falls back to the original file)
+  // Photo URL, resized by Cloudflare when switched on in js/config.js (falls back to the original file)
   const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === "file:";
   function photo(src, width) {
     if (!src) return "";
     const clean = src.replace(/^\/+/, "");
-    if (!S.imageCdn || local || /^https?:/.test(src)) return clean;
-    return `/.netlify/images?url=${encodeURIComponent("/" + clean)}&w=${width}&q=75`;
+    if (S.imageCdn !== "cloudflare" || local || /^https?:/.test(src)) return clean;
+    return `/cdn-cgi/image/width=${width},quality=75,format=auto/${clean}`;
   }
   function setPhoto(img, src, width) {
     img.src = photo(src, width);
