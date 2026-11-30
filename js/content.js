@@ -78,6 +78,8 @@
     const track = show.querySelector(".slides");
     const cap = show.querySelector(".slide-caption");
     const dots = show.querySelector(".slide-dots");
+    let count = show.querySelector(".slide-count");
+    if (!count) { count = el("span", "slide-count"); dots.after(count); }
     track.innerHTML = "";
     dots.innerHTML = "";
     items.forEach((it, i) => {
@@ -113,6 +115,7 @@
       cap.appendChild(el("h3", null, it.title || ""));
       if (it.description) cap.appendChild(el("p", null, it.description));
       [...dots.children].forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+      count.textContent = `${i + 1} / ${items.length}`;
     };
     const go = (i, smooth = true) => {
       const n = (i + items.length) % items.length;

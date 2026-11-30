@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,600..900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=c024c7c70d" />
+  <link rel="stylesheet" href="css/styles.css?v=c692106211" />
 </head>
 <body data-page="home">
 
@@ -43,43 +43,36 @@
   </header>
 
   <main>
-    <!-- Hero: headline, call/quote on the first screen, one calm "set-out line" (photos are in the slideshow below) -->
-    <section class="hero">
-      <div class="wrap">
+    <!-- Hero: short headline, then the projects slideshow straight away with quote/call on the photo -->
+    <section class="hero" id="work">
+      <div class="wrap hero-grid">
         <div class="hero-copy">
           <div class="hero-head">
             <p class="eyebrow" data-c="hero.eyebrow">Bathrooms · Pools · Floors · Outdoor</p>
             <h1><span data-c="hero.heading">Tiling that</span> <em class="serif" data-c="hero.accent">lines up</em></h1>
           </div>
           <p class="hero-text" data-c="hero.text">Bathrooms, pools, floors and outdoor crazy pave, set straight, level and built to last.</p>
-          <div class="cta-row hero-cta">
-            <a class="btn" href="contact.html">Get a free quote</a>
-            <a class="btn ghost" data-tel href="tel:0400000000">Call <span data-site="phone">0400 000 000</span></a>
-          </div>
           <ul class="trust" data-list="hero.trust">
             <li>Free, no-obligation quotes</li>
             <li>Send photos for a fast price</li>
             <li>Servicing <span data-site="area">your area &amp; surrounds</span></li>
           </ul>
         </div>
-      </div>
-    </section>
 
-    <!-- Our work: past-project photos with type filters (photos are managed under Past projects in the admin) -->
-    <section class="block" id="work">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="eyebrow" data-c="work.eyebrow">Our work</p>
-          <h2><span data-c="work.heading">Recent</span> <em class="serif" data-c="work.accent">projects</em></h2>
-        </div>
-        <div class="slideshow reveal" aria-roledescription="carousel" aria-label="Recent projects">
-          <div class="slides" tabindex="0">
-            <figure class="slide" aria-roledescription="slide" aria-label="1 of 1">
-              <div class="slide-frame"><img src="images/projects/crazy-pave-front-wall-1400.jpg" width="1400" height="1050" alt="Front fence wall clad in cream natural stone crazy pave with white grout joints" /></div>
-            </figure>
+        <div class="slideshow" aria-roledescription="carousel" aria-label="Recent projects">
+          <div class="slide-stage">
+            <div class="slides" tabindex="0">
+              <figure class="slide" aria-roledescription="slide" aria-label="1 of 1">
+                <div class="slide-frame"><img src="images/projects/crazy-pave-front-wall-1400.jpg" width="1400" height="1050" fetchpriority="high" alt="Front fence wall clad in cream natural stone crazy pave with white grout joints" /></div>
+              </figure>
+            </div>
+            <button class="slide-arrow prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="slide-arrow next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+            <div class="slide-cta hero-cta">
+              <a class="btn light" href="contact.html"><span class="cta-pre">Get a&nbsp;</span>free quote</a>
+              <a class="btn glass" data-tel href="tel:0400000000">Call&nbsp;<span class="cta-num" data-site="phone">0400 000 000</span></a>
+            </div>
           </div>
-          <button class="slide-arrow prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="slide-arrow next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
           <div class="slide-caption" aria-live="polite">
             <span class="tag">Outdoor</span>
             <h3>Crazy pave front fence</h3>
@@ -87,7 +80,7 @@
           </div>
           <div class="slide-foot">
             <div class="slide-dots" role="group" aria-label="Choose a project"></div>
-            <a class="btn ghost" href="projects.html" data-c="work.button">See all projects</a>
+            <a class="btn ghost small" href="projects.html" data-c="work.button">See all projects</a>
           </div>
         </div>
       </div>
@@ -152,7 +145,7 @@
   </dialog>
 
   <script src="js/config.js?v=9c0c18a20a"></script>
-  <script src="js/content.js?v=10b840991b"></script>
+  <script src="js/content.js?v=822b4b76b7"></script>
   <script src="js/patterns.js?v=a5f2b9707c"></script>
   <script src="js/main.js?v=94193fe2c0"></script>
 </body>
