@@ -63,13 +63,14 @@ collections:
               - { name: image, label: Main photo, widget: image }
               - { name: imageAlt, label: "Main photo description (for screen readers)", widget: string, required: false }
               - { name: trust, label: Short points under the buttons, widget: list, field: { name: point, label: Point, widget: string }, hint: "{area} inserts your service area" }
-          - label: "Our work (photos are added under Past projects)"
+          - label: "Our work slideshow (photos are added under Past projects)"
             name: work
             widget: object
             fields:
               - { name: eyebrow, label: Small label, widget: string }
               - { name: heading, label: Heading, widget: string }
               - { name: accent, label: "Heading (italic part)", widget: string }
+              - { name: button, label: Button to the full projects page, widget: string }
           - label: How we work
             name: process
             widget: object

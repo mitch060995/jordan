@@ -70,6 +70,89 @@
     renderFilters(box, items);
   }
 
+  // Homepage slideshow: one project at a time, caption below changes with the photo
+  function renderSlideshow(items) {
+    const show = document.querySelector(".slideshow");
+    items = (Array.isArray(items) ? items : []).filter((it) => it.image);
+    if (!show || !items.length) return;
+    const track = show.querySelector(".slides");
+    const cap = show.querySelector(".slide-caption");
+    const dots = show.querySelector(".slide-dots");
+    track.innerHTML = "";
+    dots.innerHTML = "";
+    items.forEach((it, i) => {
+      const fig = el("figure", "slide");
+      fig.setAttribute("aria-roledescription", "slide");
+      fig.setAttribute("aria-label", `${i + 1} of ${items.length}`);
+      const btn = el("button", "slide-img");
+      btn.type = "button";
+      btn.dataset.full = photo(it.image, 1800);
+      btn.dataset.original = it.image.replace(/^\/+/, "");
+      btn.setAttribute("aria-label", "View larger photo: " + (it.title || "project"));
+      const img = el("img");
+      img.alt = it.alt || it.title || "";
+      img.width = 1400;
+      img.height = 1050;
+      if (i > 1) img.loading = "lazy";
+      setPhoto(img, it.image, 1200);
+      btn.appendChild(img);
+      fig.appendChild(btn);
+      track.appendChild(fig);
+      const d = el("button");
+      d.type = "button";
+      d.setAttribute("aria-label", `Show project ${i + 1}: ${it.title || ""}`);
+      d.addEventListener("click", () => { stop(); go(i); });
+      dots.appendChild(d);
+    });
+    const single = items.length < 2;
+    show.classList.toggle("single", single);
+
+    let cur = -1;
+    const setCaption = (i) => {
+      if (i === cur) return;
+      cur = i;
+      const it = items[i];
+      cap.innerHTML = "";
+      if (it.category) cap.appendChild(el("span", "tag", it.category));
+      cap.appendChild(el("h3", null, it.title || ""));
+      if (it.description) cap.appendChild(el("p", null, it.description));
+      [...dots.children].forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
+    };
+    const go = (i, smooth = true) => {
+      const n = (i + items.length) % items.length;
+      track.scrollTo({ left: n * track.clientWidth, behavior: smooth ? "smooth" : "auto" });
+      setCaption(n);
+    };
+    // Swiping / scrolling the photos updates the caption
+    let t;
+    track.addEventListener("scroll", () => {
+      clearTimeout(t);
+      t = setTimeout(() => setCaption(Math.round(track.scrollLeft / track.clientWidth)), 60);
+    }, { passive: true });
+    show.querySelector(".prev").addEventListener("click", () => { stop(); go(cur - 1); });
+    show.querySelector(".next").addEventListener("click", () => { stop(); go(cur + 1); });
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); stop(); go(cur + 1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); stop(); go(cur - 1); }
+    });
+    ["pointerdown", "touchstart", "wheel"].forEach((ev) => track.addEventListener(ev, stop, { passive: true }));
+    addEventListener("resize", () => go(cur, false));
+
+    // Gentle auto-advance while on screen; stops for good once the visitor takes over
+    let timer = null, stopped = single || matchMedia("(prefers-reduced-motion: reduce)").matches, paused = false, onScreen = false;
+    function stop() { stopped = true; clearInterval(timer); timer = null; }
+    const tick = () => { if (!paused && onScreen && !document.hidden) go(cur + 1); };
+    if (!stopped) {
+      timer = setInterval(tick, 6000);
+      new IntersectionObserver((es) => (onScreen = es[0].isIntersecting), { threshold: 0.5 }).observe(track);
+      show.addEventListener("mouseenter", () => (paused = true));
+      show.addEventListener("mouseleave", () => (paused = false));
+      show.addEventListener("focusin", () => (paused = true));
+      show.addEventListener("focusout", () => (paused = false));
+    }
+    setCaption(0);
+  }
+
   // Filter buttons above the projects (All / Outdoor / Bathroom …), driven by ?type= in the address
   function renderFilters(box, items) {
     const cats = [];
@@ -198,7 +281,7 @@
       if (meta && data.seo.description) meta.content = data.seo.description;
     }
     if (page === "home") {
-      if (projects) renderProjects(projects.items);
+      if (projects) renderSlideshow(projects.items);
       addSchema();
     }
     if (page === "projects") renderProjects(data.items);

@@ -19,7 +19,8 @@
   "work": {
     "eyebrow": "Our work",
     "heading": "Recent",
-    "accent": "projects"
+    "accent": "projects",
+    "button": "See all projects"
   },
   "process": {
     "eyebrow": "How we work",

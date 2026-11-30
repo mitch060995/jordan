@@ -36,6 +36,7 @@
       <nav class="nav-links">
         <a href="#work">Our work</a>
         <a href="#process">How we work</a>
+        <a href="projects.html">All projects</a>
         <a data-tel href="tel:0400000000"><span data-site="phone">0400 000 000</span></a>
         <a class="btn" href="contact.html">Free quote</a>
       </nav>
@@ -77,13 +78,25 @@
           <p class="eyebrow" data-c="work.eyebrow">Our work</p>
           <h2><span data-c="work.heading">Recent</span> <em class="serif" data-c="work.accent">projects</em></h2>
         </div>
-        <div class="projects">
-          <figure class="project">
-            <button class="project-img" type="button" data-full="images/projects/crazy-pave-front-wall-1400.jpg" aria-label="View larger photo: Crazy pave front fence">
-              <img src="images/projects/crazy-pave-front-wall-800.jpg" width="700" height="875" loading="lazy" alt="Front fence wall clad in cream natural stone crazy pave with white grout joints" />
-            </button>
-            <figcaption><span class="tag">Outdoor</span><h3>Crazy pave front fence</h3></figcaption>
-          </figure>
+        <div class="slideshow reveal" aria-roledescription="carousel" aria-label="Recent projects">
+          <div class="slides" tabindex="0">
+            <figure class="slide" aria-roledescription="slide" aria-label="1 of 1">
+              <button class="slide-img" type="button" data-full="images/projects/crazy-pave-front-wall-1400.jpg" aria-label="View larger photo: Crazy pave front fence">
+                <img src="images/projects/crazy-pave-front-wall-1400.jpg" width="1400" height="1050" alt="Front fence wall clad in cream natural stone crazy pave with white grout joints" />
+              </button>
+            </figure>
+          </div>
+          <button class="slide-arrow prev" type="button" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="slide-arrow next" type="button" aria-label="Next project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+          <div class="slide-caption" aria-live="polite">
+            <span class="tag">Outdoor</span>
+            <h3>Crazy pave front fence</h3>
+            <p>A street-front fence wall clad in natural stone crazy pave, wrapping the corner and stepping down to the gate.</p>
+          </div>
+          <div class="slide-foot">
+            <div class="slide-dots" role="group" aria-label="Choose a project"></div>
+            <a class="btn ghost" href="projects.html" data-c="work.button">See all projects</a>
+          </div>
         </div>
       </div>
     </section>
