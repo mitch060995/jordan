@@ -6,8 +6,78 @@
   "eyebrow": "Past projects",
   "heading": "Our",
   "accent": "work",
-  "intro": "A few recent jobs. Tap a photo to see it full size.",
+  "intro": "Recent jobs: bathrooms, pools, kitchens and outdoor crazy pave. Tap a photo to see it full size.",
   "items": [
+    {
+      "title": "Crazy pave front fence",
+      "category": "Outdoor",
+      "description": "A street-front fence wall clad in natural stone crazy pave, wrapping the corner and stepping down to the gate.",
+      "image": "/images/projects/crazy-pave-front-wall-1400.jpg",
+      "alt": "Front fence wall clad in cream natural stone crazy pave with white grout joints"
+    },
+    {
+      "title": "Poolside crazy pave terrace",
+      "category": "Outdoor",
+      "description": "Natural stone crazy pave terrace stepping down to the pool, with matching stone coping.",
+      "image": "/images/projects/crazy-pave-pool-terrace-1400.jpg",
+      "alt": "Cream crazy pave terrace above a lap pool with timber decking"
+    },
+    {
+      "title": "Walk-in shower and freestanding bath",
+      "category": "Bathroom",
+      "description": "Large format tiles floor to ceiling, a level walk-in shower with linear drain, and a freestanding bath.",
+      "image": "/images/projects/bathroom-freestanding-bath-1400.jpg",
+      "alt": "Bathroom with large beige wall and floor tiles, fluted glass shower screen and freestanding bath"
+    },
+    {
+      "title": "Stone-look bathroom",
+      "category": "Bathroom",
+      "description": "Stone-look floor tiles with a tiled step into the shower, linear drain and tiled bath hob.",
+      "image": "/images/projects/bathroom-stone-look-1400.jpg",
+      "alt": "Grey stone-look bathroom floor with a step-down shower and twin linear drain"
+    },
+    {
+      "title": "Ensuite with finger mosaic",
+      "category": "Bathroom",
+      "description": "Large format walls and floor with a white finger mosaic feature behind the vanity.",
+      "image": "/images/projects/ensuite-vanity-1400.jpg",
+      "alt": "Ensuite with beige large format tiles, white finger mosaic and a timber double vanity"
+    },
+    {
+      "title": "Terrazzo shower floor",
+      "category": "Bathroom",
+      "description": "Terrazzo-look floor with grey brick-bond walls and two black-trimmed shower niches.",
+      "image": "/images/projects/shower-terrazzo-floor-1400.jpg",
+      "alt": "Shower with terrazzo floor tiles, grey wall tiles and long black-framed niches"
+    },
+    {
+      "title": "Shower with mosaic upper walls",
+      "category": "Bathroom",
+      "description": "Large format tiles to half height, white mosaic above and a linear floor drain.",
+      "image": "/images/projects/shower-finger-mosaic-1400.jpg",
+      "alt": "Shower with beige large format tiles below white square mosaic tiles"
+    },
+    {
+      "title": "Marble mosaic splashback",
+      "category": "Kitchen",
+      "description": "A natural marble mosaic splashback wrapping the kitchen corner.",
+      "image": "/images/projects/kitchen-marble-mosaic-1400.jpg",
+      "alt": "Kitchen with a grey and white marble mosaic splashback"
+    },
+    {
+      "title": "Pool coping and surround",
+      "category": "Pool",
+      "description": "Large format stone-look pavers and coping around a new concrete pool, ready for the interior finish.",
+      "image": "/images/projects/pool-coping-1400.jpg",
+      "alt": "New concrete pool with light grey large format coping and surround tiles"
+    },
+    {
+      "title": "Crazy pave wall detail",
+      "category": "Outdoor",
+      "description": "Close up of the front fence: tight, even joints and a crisp finished top edge.",
+      "image": "/images/projects/crazy-pave-wall-closeup-1400.jpg",
+      "alt": "Close up of a natural stone crazy pave wall with white grout joints"
+    },
     {
       "title": "Travertine crazy pave",
       "category": "Outdoor",

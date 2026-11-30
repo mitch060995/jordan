@@ -24,27 +24,32 @@
       {
         "title": "Bathrooms",
         "text": "Full renovations, showers and waterproofing.",
-        "pattern": "subway"
+        "pattern": "subway",
+        "image": "/images/projects/bathroom-freestanding-bath-800.jpg"
       },
       {
         "title": "Pools",
         "text": "Waterline, mosaics, coping and surrounds.",
-        "pattern": "pool"
+        "pattern": "pool",
+        "image": "/images/projects/pool-coping-800.jpg"
       },
       {
         "title": "Outdoor & crazy pave",
         "text": "Patios, paths, steps and alfresco areas.",
-        "pattern": "crazy"
+        "pattern": "crazy",
+        "image": "/images/projects/crazy-pave-front-wall-800.jpg"
       },
       {
         "title": "Floors",
         "text": "Living areas, large format tiles and stone.",
-        "pattern": "large"
+        "pattern": "large",
+        "image": "/images/projects/bathroom-stone-look-800.jpg"
       },
       {
         "title": "Kitchens & laundries",
         "text": "Splashbacks in any pattern you like.",
-        "pattern": "herringbone"
+        "pattern": "herringbone",
+        "image": "/images/projects/kitchen-marble-mosaic-800.jpg"
       },
       {
         "title": "Repairs",
