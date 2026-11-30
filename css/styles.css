@@ -93,6 +93,7 @@ em.serif, .serif {
 /* ---------- Buttons ---------- */
 .btn {
   --bg: var(--clay);
+  font-family: inherit;
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -126,7 +127,7 @@ em.serif, .serif {
   border-bottom: 1px solid transparent;
 }
 .nav.scrolled {
-  background: rgba(var(--ink-rgb), 0.82);
+  background: rgba(var(--ink-rgb), 0.97);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-color: var(--line);
@@ -288,7 +289,7 @@ em.serif, .serif {
 }
 
 /* ---------- Sections ---------- */
-section.block { padding: clamp(56px, 11vw, 150px) 0; position: relative; }
+section.block { padding: clamp(48px, 9vw, 150px) 0; position: relative; }
 .section-head { display: grid; gap: 18px; margin-bottom: clamp(28px, 6vw, 72px); }
 @media (min-width: 900px) {
   .section-head.split { grid-template-columns: 1.2fr 1fr; align-items: end; }
@@ -327,7 +328,7 @@ section[id] { scroll-margin-top: 72px; } /* jump links land below the fixed head
 .btn.glass { background: rgba(255,255,255,.16); color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75);
   -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .btn.glass:hover { background: rgba(255,255,255,.28); }
-.btn.small { padding: 11px 16px; font-size: 0.78rem; }
+.btn.small { padding: 11px 16px; font-size: 0.78rem; min-height: 44px; }
 .slide-caption { padding: 14px 0 0; min-height: 112px; }
 .slide-caption h3 { margin: 6px 0 4px; font-size: 1.25rem; }
 .slide-caption p { margin: 0; color: var(--bone-2); font-size: 0.95rem; max-width: 62ch; }
@@ -377,6 +378,12 @@ section[id] { scroll-margin-top: 72px; } /* jump links land below the fixed head
 .project-img:hover img { transform: scale(1.015); }
 .project-img:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 .project figcaption { padding-top: 16px; }
+@media (max-width: 700px) {   /* phones: shorter scroll on the projects page */
+  .project-img { aspect-ratio: 1 / 1; }
+  @supports not (aspect-ratio: 1) { .project-img { padding-top: 100%; } }
+  .projects { gap: 28px; }
+  .project figcaption { padding-top: 10px; }
+}
 .project h3 { margin: 8px 0 6px; }
 .project p { margin: 0; color: var(--bone-2); font-size: 0.97rem; }
 .tag { font-size: 0.72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--clay-2); }
@@ -392,7 +399,7 @@ section[id] { scroll-margin-top: 72px; } /* jump links land below the fixed head
 .cta-band {
   position: relative;
   overflow: hidden;
-  padding: clamp(56px, 11vw, 140px) 0;
+  padding: clamp(48px, 9vw, 140px) 0;
   text-align: center;
   isolation: isolate;
 }
@@ -456,8 +463,8 @@ footer a:hover { color: var(--clay-2); }
 .field input:user-invalid, .field textarea:user-invalid, .field select:user-invalid { border-color: var(--danger); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chips label { margin: 0; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.92rem; }
-.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label { position: relative; margin: 0; text-transform: none; letter-spacing: 0; font-weight: 500; font-size: 0.92rem; }
+.chips input { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .chips span { display: inline-block; padding: 9px 14px; border: 1px solid rgba(var(--bone-rgb),.16); border-radius: 40px; cursor: pointer; transition: all .2s; color: var(--bone-2); }
 .chips input:checked + span { background: var(--clay); border-color: var(--clay); color: var(--ink); }
 .chips input:focus-visible + span { outline: 2px solid var(--bone); outline-offset: 2px; }
@@ -492,7 +499,8 @@ footer a:hover { color: var(--clay-2); }
 .thumb button:hover { background: var(--danger); }
 .thumb .size { position: absolute; left: 5px; bottom: 5px; font-size: 0.68rem; background: rgba(var(--ink-rgb),.8); padding: 1px 6px; border-radius: 10px; }
 @keyframes pop { from { transform: scale(.8); opacity: 0; } }
-.file-note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; min-height: 1.2em; }
+.file-note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+.file-note:empty { display: none; }
 .file-note.err { color: var(--danger); }
 
 .form-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 26px; }
