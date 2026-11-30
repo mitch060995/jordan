@@ -92,8 +92,15 @@
       img.width = 1400;
       img.height = 1050;
       if (i > 1) img.loading = "lazy";
+      img.className = "slide-photo";
       setPhoto(img, it.image, 1200);
-      frame.appendChild(img);
+      // Blurred copy of the same photo fills the frame behind it, so the real photo is never cropped
+      const bg = el("img", "slide-bg");
+      bg.alt = "";
+      bg.setAttribute("aria-hidden", "true");
+      if (i > 1) bg.loading = "lazy";
+      setPhoto(bg, it.image, 1200);
+      frame.append(bg, img);
       fig.appendChild(frame);
       track.appendChild(fig);
       const d = el("button");
