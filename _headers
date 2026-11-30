@@ -1,0 +1,16 @@
+# Cloudflare Pages response headers.
+# Browsers must check for a newer copy of pages, styles, scripts and content on every visit
+# (a quick "not modified" reply when nothing changed), so a phone never mixes new pages with
+# old styles. CSS/JS links also carry ?v=<hash> from tools/stamp-assets.py.
+/*.html
+  Cache-Control: no-cache
+/
+  Cache-Control: no-cache
+/css/*
+  Cache-Control: no-cache
+/js/*
+  Cache-Control: no-cache
+/content/*
+  Cache-Control: no-cache
+/admin/*
+  Cache-Control: no-cache

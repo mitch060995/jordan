@@ -511,3 +511,17 @@ a.contact-line:hover span { color: var(--clay-2); }
 @media (max-width: 520px) {
   .eyebrow { font-size: 0.7rem; letter-spacing: 0.12em; }
 }
+
+/* =========================================================
+   PRINT / "Save as PDF" — show everything, drop screen-only bits
+   ========================================================= */
+@media print {
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .nav { position: static; backdrop-filter: none; }
+  .mobile-bar, .nav-toggle, .nav-call, .slide-arrow, .slide-dots, .lightbox { display: none !important; }
+  .hero-head::after { transform: scaleX(1); animation: none; }
+  .hero h1 { animation: none; }
+  .slides { overflow: visible; display: block; }
+  .slide:not(:first-child) { display: none; }
+  section, figure, .slideshow { break-inside: avoid; }
+}

@@ -58,5 +58,7 @@ past projects with photo uploads. Each save commits to GitHub and Cloudflare Pag
 3. **Photos** – full-size phone photos work, but turn on Cloudflare resizing (Hosting step 5) so pages stay fast.
 
 ## Preview tricks
+- After changing anything in `css/` or `js/`, run `python tools/stamp-assets.py` so phones load the new files
+  instead of a cached old copy (`_headers` also tells Cloudflare to have browsers re-check them).
 - Run locally: `python -m http.server 5510` then open http://localhost:5510
 - Admin locally: also run `npx decap-server` in this folder, then open http://localhost:5510/admin/
