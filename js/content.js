@@ -59,6 +59,11 @@
       }
       const body = el("div", "body");
       body.append(el("h3", null, it.title || ""), el("p", null, it.text || ""));
+      // "See our work" link: opens Past projects filtered to this card's category (or all projects)
+      const more = el("a", "service-link", "See our work");
+      more.href = "projects.html" + (it.category ? "?type=" + encodeURIComponent(it.category) : "");
+      more.setAttribute("aria-label", "See our " + (it.title || "") + " work");
+      body.appendChild(more);
       card.append(art, body);
       box.appendChild(card);
     });
@@ -91,9 +96,47 @@
       if (it.category) cap.appendChild(el("span", "tag", it.category));
       cap.appendChild(el("h3", null, it.title || ""));
       if (it.description) cap.appendChild(el("p", null, it.description));
+      fig.dataset.type = (it.category || "").trim().toLowerCase();
       fig.append(btn, cap);
       box.appendChild(fig);
     });
+    renderFilters(box, items);
+  }
+
+  // Filter buttons above the projects (All / Outdoor / Bathroom …), driven by ?type= in the address
+  function renderFilters(box, items) {
+    const cats = [];
+    items.forEach((it) => {
+      const c = (it.category || "").trim();
+      if (it.image && c && !cats.some((x) => x.toLowerCase() === c.toLowerCase())) cats.push(c);
+    });
+    document.querySelector(".filters")?.remove();
+    if (cats.length < 2) return;
+    const bar = el("div", "filters");
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "Show projects by type");
+    box.before(bar);
+    const figs = [...box.querySelectorAll(".project")];
+    const select = (type, push) => {
+      const t = (type || "").toLowerCase();
+      const valid = !t || cats.some((c) => c.toLowerCase() === t);
+      const want = valid ? t : "";
+      figs.forEach((f) => { f.hidden = !!want && f.dataset.type !== want; });
+      bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.type === want)));
+      if (push) {
+        const url = new URL(location.href);
+        want ? url.searchParams.set("type", want) : url.searchParams.delete("type");
+        history.replaceState(null, "", url);
+      }
+    };
+    [["All", ""], ...cats.map((c) => [c, c.toLowerCase()])].forEach(([label, type]) => {
+      const b = el("button", null, label);
+      b.type = "button";
+      b.dataset.type = type;
+      b.addEventListener("click", () => select(type, true));
+      bar.appendChild(b);
+    });
+    select(new URLSearchParams(location.search).get("type"), false);
   }
 
   // Short lists of plain lines (e.g. the trust points under the hero)

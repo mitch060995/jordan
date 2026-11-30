@@ -91,6 +91,7 @@ collections:
                       - { label: Basketweave, value: basket }
                       - { label: Stack bond slate, value: slate }
                   - { name: image, label: "Photo (optional, replaces the pattern artwork)", widget: image, required: false }
+                  - { name: category, label: "See our work link: project category", widget: string, required: false, hint: "Shows past projects with this Category, e.g. Bathroom. Leave blank to show all projects." }
           - label: How we work
             name: process
             widget: object
