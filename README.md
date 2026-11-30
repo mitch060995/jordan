@@ -3,11 +3,11 @@
 Static site (HTML/CSS/JS, no build step).
 
 ```
-index.html      Home: job-photo hero with a one-off "set-out line", services, how-we-work demo, CTA
+index.html      Home: job-photo hero with a one-off "set-out line", filterable project photos, how-we-work demo, CTA
 projects.html   Past projects photo gallery (tap a photo to view full size)
 contact.html    Free-quote form with photo attachments (drag & drop, previews, auto-compression)
 css/styles.css  All styles
-content/        ← all page wording, business details, services and projects (edited via /admin)
+content/        ← all page wording, business details and projects (edited via /admin)
 admin/          Website admin (Decap CMS): index.html + config.yml
 js/config.js    Technical settings only (form endpoint, image resizing)
 functions/      Cloudflare Pages Function: api/quote.js emails quote requests via Resend
@@ -21,7 +21,7 @@ js/contact.js   Quote form logic
 
 ## Website admin (/admin)
 The client logs in at `https://<the-site>/admin` and can change business details, every page's
-wording, the services cards, which animation scenes show, the quote-form job types, and add/remove/reorder
+wording, the quote-form job types, and add/remove/reorder
 past projects with photo uploads. Each save commits to GitHub and Cloudflare Pages republishes in about a minute.
 
 **One-time setup:**

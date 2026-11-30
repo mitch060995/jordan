@@ -16,51 +16,10 @@
       "Servicing {area}"
     ]
   },
-  "services": {
-    "eyebrow": "What we do",
-    "heading": "Every surface,",
-    "accent": "inside & out",
-    "items": [
-      {
-        "title": "Bathrooms",
-        "text": "Full renovations, showers and waterproofing.",
-        "pattern": "subway",
-        "image": "/images/projects/bathroom-freestanding-bath-800.jpg",
-        "category": "Bathroom"
-      },
-      {
-        "title": "Pools",
-        "text": "Waterline, mosaics, coping and surrounds.",
-        "pattern": "pool",
-        "image": "/images/projects/pool-coping-800.jpg",
-        "category": "Pool"
-      },
-      {
-        "title": "Outdoor & crazy pave",
-        "text": "Patios, paths, steps and alfresco areas.",
-        "pattern": "crazy",
-        "image": "/images/projects/crazy-pave-front-wall-800.jpg",
-        "category": "Outdoor"
-      },
-      {
-        "title": "Floors",
-        "text": "Living areas, large format tiles and stone.",
-        "pattern": "large",
-        "image": "/images/projects/bathroom-stone-look-800.jpg"
-      },
-      {
-        "title": "Kitchens & laundries",
-        "text": "Splashbacks in any pattern you like.",
-        "pattern": "herringbone",
-        "image": "/images/projects/kitchen-marble-mosaic-800.jpg",
-        "category": "Kitchen"
-      },
-      {
-        "title": "Repairs",
-        "text": "Regrouting, cracked tiles and leaking showers.",
-        "pattern": "hex"
-      }
-    ]
+  "work": {
+    "eyebrow": "Our work",
+    "heading": "Recent",
+    "accent": "projects"
   },
   "process": {
     "eyebrow": "How we work",

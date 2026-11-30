@@ -308,34 +308,6 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
 }
 
 /* ---------- Services ---------- */
-.services { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
-.service {
-  background: var(--ink-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform .35s ease, border-color .35s ease;
-}
-.service:hover { transform: translateY(-3px); border-color: rgba(var(--clay-rgb),.6); }
-.service .art img { width: 100%; height: 150px; object-fit: cover; display: block; transition: transform .6s ease; }
-.service canvas { width: 100%; height: 150px; display: block; transition: transform .6s ease; }
-.service:hover canvas, .service:hover .art img { transform: scale(1.03); }
-.service .art { overflow: hidden; position: relative; }
-.service .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, var(--ink-2)); }
-.service .body { padding: 18px 22px 24px; }
-.service h3 { margin-bottom: 10px; }
-.service p { margin: 0; color: var(--bone-2); font-size: 0.97rem; }
-.service { position: relative; }
-.service-link { display: inline-block; margin-top: 14px; font-size: 0.85rem; font-weight: 600; color: var(--clay); text-decoration: none; }
-.service-link::before { content: ""; position: absolute; inset: 0; z-index: 1; } /* whole card is clickable */
-.service-link::after { content: " →"; transition: margin .2s; }
-.service:hover .service-link::after { margin-left: 4px; }
-.service-link:focus-visible { outline: none; }
-.service:has(.service-link:focus-visible) { outline: 2px solid var(--clay); outline-offset: 3px; }
-.service ul { margin: 14px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
-.service li { font-size: 0.76rem; padding: 4px 10px; border: 1px solid var(--line); border-radius: 20px; color: var(--muted); }
 
 /* ---------- Projects ---------- */
 .projects-page { padding-bottom: clamp(70px, 10vw, 120px); }

@@ -36,39 +36,6 @@
   }
 
   /* ---------- Repeating sections ---------- */
-  function renderServices(items) {
-    const box = document.querySelector(".services");
-    if (!box || !Array.isArray(items)) return;
-    box.innerHTML = "";
-    items.forEach((it, i) => {
-      const card = el("article", "service reveal");
-      if (i % 3) card.dataset.delay = i % 3;
-      const art = el("div", "art");
-      if (it.image) {
-        const img = el("img");
-        img.alt = "";
-        img.loading = "lazy";
-        setPhoto(img, it.image, 800);
-        art.appendChild(img);
-      } else {
-        const c = el("canvas");
-        c.dataset.pattern = it.pattern || "subway";
-        c.dataset.seed = 3 + i * 7;
-        c.setAttribute("aria-hidden", "true");
-        art.appendChild(c);
-      }
-      const body = el("div", "body");
-      body.append(el("h3", null, it.title || ""), el("p", null, it.text || ""));
-      // "See our work" link: opens Past projects filtered to this card's category (or all projects)
-      const more = el("a", "service-link", "See our work");
-      more.href = "projects.html" + (it.category ? "?type=" + encodeURIComponent(it.category) : "");
-      more.setAttribute("aria-label", "See our " + (it.title || "") + " work");
-      body.appendChild(more);
-      card.append(art, body);
-      box.appendChild(card);
-    });
-  }
-
   function renderProjects(items) {
     const box = document.querySelector(".projects");
     if (!box || !Array.isArray(items)) return;
@@ -204,7 +171,7 @@
   }
 
   /* ---------- Fill the page ---------- */
-  function apply(settings, data) {
+  function apply(settings, data, projects) {
     if (settings) Object.assign(S, settings);
     if (!data) { if (page === "home") addSchema(); return; }
     document.querySelectorAll("[data-c]").forEach((node) => {
@@ -231,14 +198,14 @@
       if (meta && data.seo.description) meta.content = data.seo.description;
     }
     if (page === "home") {
-      renderServices(get(data, "services.items"));
+      if (projects) renderProjects(projects.items);
       addSchema();
     }
     if (page === "projects") renderProjects(data.items);
     if (page === "contact") renderJobTypes(data.jobTypes);
   }
 
-  window.contentReady = Promise.all([getJSON("settings"), page ? getJSON(page) : null])
-    .then(([settings, data]) => apply(settings, data))
+  window.contentReady = Promise.all([getJSON("settings"), page ? getJSON(page) : null, page === "home" ? getJSON("projects") : null])
+    .then(([settings, data, projects]) => apply(settings, data, projects))
     .catch((e) => console.warn("Content not loaded, showing built-in text.", e));
 })();
