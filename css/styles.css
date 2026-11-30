@@ -310,6 +310,8 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
 /* ---------- Services ---------- */
 
 /* ---------- Projects ---------- */
+section[id] { scroll-margin-top: 72px; } /* jump links land below the fixed header */
+
 /* Homepage project slideshow */
 .slideshow { position: relative; max-width: 900px; margin: 0 auto; }
 .slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius, 6px);
@@ -317,8 +319,9 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
 .slides::-webkit-scrollbar { display: none; }
 .slides:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 .slide { flex: 0 0 100%; margin: 0; scroll-snap-align: center; scroll-snap-stop: always; }
-.slide-img { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
-.slide-img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.slide-frame { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; }
+@supports not (aspect-ratio: 1) { .slide-frame { height: 0; padding-top: 75%; } }
+.slide-frame img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
 .slide-arrow { position: absolute; top: 0; margin-top: calc(37.5% - 24px); width: 48px; height: 48px; border-radius: 50%;
   display: grid; place-items: center; border: 0; cursor: pointer; color: var(--bone);
   background: rgba(var(--ink-rgb), .88); box-shadow: 0 4px 18px rgba(0,0,0,.12); transition: background .2s, transform .2s; }
@@ -338,7 +341,8 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
 .slide-dots button:focus-visible { outline: 2px solid var(--clay); border-radius: 4px; }
 .slideshow.single .slide-arrow, .slideshow.single .slide-dots { display: none; }
 @media (max-width: 700px) {
-  .slide-img img { aspect-ratio: 4 / 5; }
+  .slide-frame { aspect-ratio: 4 / 5; }
+  @supports not (aspect-ratio: 1) { .slide-frame { padding-top: 125%; } }
   .slide-arrow { width: 40px; height: 40px; margin-top: calc(62.5% - 20px); }
   .slide-arrow.prev { left: 10px; } .slide-arrow.next { right: 10px; }
   .slide-caption { min-height: 150px; }
@@ -355,10 +359,12 @@ section.block { padding: clamp(80px, 12vw, 150px) 0; position: relative; }
 .filters button[aria-pressed="true"] { background: var(--clay); border-color: var(--clay); color: var(--ink); }
 .filters button:focus-visible { outline: 2px solid var(--bone); outline-offset: 2px; }
 .project-img {
-  display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+  display: block; position: relative; width: 100%; aspect-ratio: 4 / 5; padding: 0; margin: 0; border: 0; cursor: zoom-in;
+  -webkit-appearance: none; appearance: none; font: inherit;
   border-radius: var(--radius); overflow: hidden; background: var(--ink);
 }
-.project-img img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s ease; }
+@supports not (aspect-ratio: 1) { .project-img { height: 0; padding-top: 125%; } }
+.project-img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; transition: transform .6s ease; }
 .project-img:hover img { transform: scale(1.015); }
 .project-img:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
 .project figcaption { padding-top: 16px; }
