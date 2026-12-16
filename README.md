@@ -51,7 +51,8 @@ past projects with photo uploads. Each save commits to GitHub and Cloudflare Pag
 (`home-video-1.html` to `home-video-5.html`): portrait or landscape video, and either
 "plays through before you can scroll" or "scroll any time". They are marked noindex.
 
-- Videos: `videos/hero-landscape.mp4` (1280x720) and `videos/hero-portrait.mp4` (720x1280), muted H.264, ~5.5 MB each, with `.jpg` stills.
+- Videos: `videos/hero-landscape-hd.mp4` (1920x1080) and `videos/hero-portrait-hd.mp4` (1080x1920), muted H.264, ~11-12 MB each.
+  Lighter 720p copies (`hero-landscape.mp4`, `hero-portrait.mp4`, ~3.6 MB) are used on slow connections. `.jpg` stills show while loading.
 - Behaviour: `js/video-hero.js`; styles: `css/video-hero.css`.
 - The pages are generated from `index.html`: after changing the homepage run
   `python tools/make-video-previews.py` then `python tools/stamp-assets.py`.

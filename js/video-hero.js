@@ -24,6 +24,10 @@
   let orient = hero.dataset.video;
   if (orient === "auto") orient = isWide() ? "landscape" : "portrait";
   const poster = "videos/hero-" + orient + ".jpg";
+  // Full HD (about 11 MB) normally; the lighter 720p file (about 3.6 MB) on a slow connection.
+  const conn = navigator.connection || {};
+  const slowNet = /(^|-)2g|3g/.test(conn.effectiveType || "");
+  const videoFile = "videos/hero-" + orient + (slowNet ? "" : "-hd") + ".mp4";
   video.poster = poster;
   backdrop.style.backgroundImage = "url('" + poster + "')";
 
@@ -89,7 +93,12 @@
       clearTimeout(hardCap);
       hardCap = setTimeout(unlock, ((video.duration || 27) + 3) * 1000);
     });
-    video.addEventListener("waiting", () => { if (started && locked) unlock(); });
+    let stallTimer, stalls = 0;
+    video.addEventListener("waiting", () => {
+      if (started && locked && video.currentTime > 0.5 && ++stalls >= 2) return unlock(); // keeps stopping: slow connection
+      if (started && locked) { clearTimeout(stallTimer); stallTimer = setTimeout(() => { if (locked && video.readyState < 3) unlock(); }, 2500); }
+    });
+    video.addEventListener("playing", () => clearTimeout(stallTimer));
     // Menu links (e.g. "Our work") end the intro and go where they point.
     document.querySelectorAll('.nav a[href^="#"], .vhero-down').forEach((a) => a.addEventListener("click", unlock));
     // Safety nets: never trap someone if the video stalls, can't play, or the tab was hidden.
@@ -136,7 +145,7 @@
 
   const failed = () => { hero.classList.add("no-video"); unlock(); };
   if (autoplay) {
-    video.src = "videos/hero-" + orient + ".mp4";
+    video.src = videoFile;
     video.muted = true;
     const p = video.play();
     if (p && p.catch) p.catch(failed); // e.g. iPhone Low Power Mode blocks autoplay
@@ -156,7 +165,7 @@
         : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
     };
     pause.addEventListener("click", () => {
-      if (!video.src) video.src = "videos/hero-" + orient + ".mp4";
+      if (!video.src) video.src = videoFile;
       userPaused = !userPaused;
       if (userPaused) video.pause(); else video.play().catch(() => {});
       label();
