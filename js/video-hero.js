@@ -141,14 +141,27 @@
   video.addEventListener("ended", () => {
     if (loops) { video.currentTime = 0; video.play().catch(() => {}); } else unlock();
   });
-  video.addEventListener("error", unlock);
-
   const failed = () => { hero.classList.add("no-video"); unlock(); };
+  // Fallback: if the HD file errors or hasn't really started after a few seconds,
+  // switch to the lighter 720p file before giving up on video altogether.
+  const lightFile = "videos/hero-" + orient + ".mp4";
+  let usingLight = videoFile === lightFile;
+  const toLight = () => {
+    if (usingLight) return false;
+    usingLight = true;
+    video.src = lightFile;
+    video.load();
+    video.play().catch(failed);
+    return true;
+  };
+  video.addEventListener("error", () => { if (!toLight()) failed(); });
   if (autoplay) {
     video.src = videoFile;
     video.muted = true;
     const p = video.play();
-    if (p && p.catch) p.catch(failed); // e.g. iPhone Low Power Mode blocks autoplay
+    // Low Power Mode etc. refuse autoplay outright (NotAllowedError): show the still. Anything else: try the light file.
+    if (p && p.catch) p.catch((e) => { if (e && e.name === "NotAllowedError") failed(); else if (!toLight()) failed(); });
+    setTimeout(() => { if (!usingLight && video.currentTime < 0.2 && !video.paused) toLight(); }, 3500);
   } else {
     hero.classList.add("no-video");
     showCopy();
