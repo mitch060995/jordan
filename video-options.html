@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Homepage video options · Align Tiling</title>
+  <meta name="theme-color" content="#f3f0eb" />
+  <link rel="icon" type="image/png" sizes="32x32" href="images/icons/favicon-32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,600..900&family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=d7469c6a22" />
+  <style>
+    .opts-head { padding: 110px 0 28px; }
+    .opts-head h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: .92; }
+    .opts-head h1 .serif { color: var(--clay-2); }
+    .opts-head p { color: var(--bone-2); max-width: 60ch; margin: 16px 0 0; }
+    .opts { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); padding-bottom: 80px; }
+    .opt { display: flex; flex-direction: column; text-decoration: none; background: var(--ink-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+    .opt:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.08); }
+    .opt:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+    .opt-thumb { position: relative; aspect-ratio: 4 / 3; background: #1b1916 center / cover no-repeat; }
+    .opt-thumb.portrait { background-size: auto 100%; }
+    .opt-thumb.auto { background-image: url(videos/hero-landscape.jpg); }
+    .opt-thumb.auto::after { content: ""; position: absolute; right: 10px; bottom: 10px; width: 26%; aspect-ratio: 9 / 16; border-radius: 4px; border: 2px solid #fff; background: url(videos/hero-portrait.jpg) center / cover; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+    .opt-n { position: absolute; left: 12px; top: 12px; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%; background: var(--ink); font: 800 1.05rem/1 var(--display); font-stretch: 75%; }
+    .opt-body { padding: 18px 18px 20px; display: grid; gap: 10px; flex: 1; align-content: start; }
+    .opt h2 { font-size: 1.45rem; line-height: 1; }
+    .opt p { margin: 0; color: var(--bone-2); font-size: .93rem; }
+    .chips-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; background: var(--ink); border: 1px solid var(--line); color: var(--bone-2); }
+    .chip.rec { background: var(--clay); color: var(--ink); border-color: var(--clay); }
+    @media (min-width: 760px) { .opt.wide { grid-column: 1 / -1; flex-direction: row; } .opt.wide .opt-thumb { flex: 0 0 48%; aspect-ratio: 16 / 9; } .opt.wide .opt-body { padding: 28px; align-content: center; } .opt.wide h2 { font-size: 2rem; } }
+    .opt-go { margin-top: auto; padding-top: 6px; font-weight: 600; font-size: .9rem; }
+    .note { border-top: 1px solid var(--line); padding: 28px 0 60px; color: var(--bone-2); font-size: .95rem; display: grid; gap: 10px; max-width: 72ch; }
+    .note h3 { font-size: 1.3rem; color: var(--bone); }
+  </style>
+</head>
+<body>
+  <header class="nav scrolled">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Align Tiling home">
+        <img class="brand-logo" src="images/brand/logo-dark-300.png" srcset="images/brand/logo-dark-300.png 1x, images/brand/logo-dark-600.png 2x" width="137" height="54" alt="Align Tiling" />
+      </a>
+      <a class="btn ghost small" href="index.html">Current homepage</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="opts-head">
+      <p class="eyebrow">Preview, not live</p>
+      <h1>Pick a homepage <em class="serif">video</em></h1>
+      <p>Each option is the full homepage with Jordan's crazy pave stairs video as the header. Open them on a phone and on a computer: they behave differently on each.</p>
+    </div>
+
+    <div class="opts">
+      <a class="opt wide" href="home-video-5.html">
+        <div class="opt-thumb auto"><span class="opt-n">5</span></div>
+        <div class="opt-body">
+          <div class="chips-row"><span class="chip rec">Recommended</span><span class="chip">Both videos</span><span class="chip">Scroll any time</span></div>
+          <h2>Best of both</h2>
+          <p>Landscape video on computers, portrait on phones, so it fills the screen properly everywhere. Can also be made "watch first" like options 1 and 2.</p>
+          <span class="opt-go">Open option 5 →</span>
+        </div>
+      </a>
+      <a class="opt" href="home-video-1.html">
+        <div class="opt-thumb portrait" style="background-image:url(videos/hero-portrait.jpg)"><span class="opt-n">1</span></div>
+        <div class="opt-body">
+          <div class="chips-row"><span class="chip">Portrait</span><span class="chip">Plays through</span></div>
+          <h2>Portrait, watch first</h2>
+          <p>The page can't scroll until the 26-second video finishes. A "Skip intro" button with a countdown is always there, and the quote and call buttons work throughout.</p>
+          <span class="opt-go">Open option 1 →</span>
+        </div>
+      </a>
+      <a class="opt" href="home-video-2.html">
+        <div class="opt-thumb" style="background-image:url(videos/hero-landscape.jpg)"><span class="opt-n">2</span></div>
+        <div class="opt-body">
+          <div class="chips-row"><span class="chip">Landscape</span><span class="chip">Plays through</span></div>
+          <h2>Landscape, watch first</h2>
+          <p>Same as option 1 with the landscape video. It fills a computer screen edge to edge; on a phone it's cropped to the middle of the shot.</p>
+          <span class="opt-go">Open option 2 →</span>
+        </div>
+      </a>
+      <a class="opt" href="home-video-3.html">
+        <div class="opt-thumb portrait" style="background-image:url(videos/hero-portrait.jpg)"><span class="opt-n">3</span></div>
+        <div class="opt-body">
+          <div class="chips-row"><span class="chip">Portrait</span><span class="chip">Scroll any time</span></div>
+          <h2>Portrait, free scroll</h2>
+          <p>The video loops behind the headline and visitors can scroll straight past it. On a computer it shows as a tall panel beside the headline.</p>
+          <span class="opt-go">Open option 3 →</span>
+        </div>
+      </a>
+      <a class="opt" href="home-video-4.html">
+        <div class="opt-thumb" style="background-image:url(videos/hero-landscape.jpg)"><span class="opt-n">4</span></div>
+        <div class="opt-body">
+          <div class="chips-row"><span class="chip">Landscape</span><span class="chip">Scroll any time</span></div>
+          <h2>Landscape, free scroll</h2>
+          <p>Closest to the Up In Stone site: a looping full-screen video header with the menu on top, and normal scrolling.</p>
+          <span class="opt-go">Open option 4 →</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="note">
+      <h3>Good to know</h3>
+      <p>The videos play silently, as browsers only autoplay muted video. If a phone is in Low Power Mode or has reduced motion switched on, the page shows a still from the video instead and never blocks scrolling.</p>
+      <p>On the "watch first" options the page also unlocks by itself if the video can't load or stalls, so nobody gets stuck.</p>
+    </div>
+  </main>
+</body>
+</html>

@@ -45,6 +45,18 @@ past projects with photo uploads. Each save commits to GitHub and Cloudflare Pag
 5. Optional, after the domain is live: Cloudflare dashboard → the domain → *Images → Transformations* →
    enable, then set `imageCdn: "cloudflare"` in `js/config.js` so photos are resized for phones.
 
+## Homepage video options (being chosen)
+
+`video-options.html` links to five versions of the homepage with a full-screen video header
+(`home-video-1.html` to `home-video-5.html`): portrait or landscape video, and either
+"plays through before you can scroll" or "scroll any time". They are marked noindex.
+
+- Videos: `videos/hero-landscape.mp4` (1280x720) and `videos/hero-portrait.mp4` (720x1280), muted H.264, ~5.5 MB each, with `.jpg` stills.
+- Behaviour: `js/video-hero.js`; styles: `css/video-hero.css`.
+- The pages are generated from `index.html`: after changing the homepage run
+  `python tools/make-video-previews.py` then `python tools/stamp-assets.py`.
+- Once the client picks one, make it the real `index.html` and delete the other options.
+
 ## Before going live
 0. **Business name.** "Align Tiling" is already registered as a company (ALIGN TILING PTY LTD, QLD 4214) and
    there's also Align Tiling Group Pty Ltd (TAS). Jordan should check with ASIC that he can register/trade under

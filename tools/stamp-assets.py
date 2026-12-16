@@ -7,7 +7,7 @@ Browsers then always fetch the new file instead of a stale cached copy
 import hashlib, pathlib, re
 
 root = pathlib.Path(__file__).resolve().parent.parent
-pages = ["index.html", "projects.html", "contact.html"]
+pages = ["index.html", "projects.html", "contact.html", "video-options.html"] + sorted(p.name for p in root.glob("home-video-*.html"))
 pattern = re.compile(r'((?:href|src)=")((?:css|js)/[\w.-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?(")')
 
 

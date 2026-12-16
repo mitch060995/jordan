@@ -87,7 +87,13 @@
   /* ---------- Phones: show the Call / Quote bar once the hero buttons are off screen ---------- */
   const bar = document.querySelector(".mobile-bar");
   const heroCta = document.querySelector(".hero-cta");
-  if (bar && heroCta) {
+  const vhero = document.querySelector(".vhero");
+  if (bar && vhero) {
+    // Video header: show the bar once most of the video (and its buttons) has scrolled away
+    new IntersectionObserver((es) => es.forEach((e) =>
+      bar.classList.toggle("show", e.intersectionRatio < 0.3 && e.boundingClientRect.top < 0)
+    ), { threshold: [0, 0.3, 1] }).observe(vhero);
+  } else if (bar && heroCta) {
     new IntersectionObserver((es) => es.forEach((e) =>
       bar.classList.toggle("show", !e.isIntersecting && e.boundingClientRect.top < 0)
     )).observe(heroCta);

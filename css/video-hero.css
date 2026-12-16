@@ -1,0 +1,182 @@
+/* =========================================================
+   Full-screen video header (homepage options, see video-options.html)
+   <section class="vhero" data-video="portrait|landscape|auto" data-lock="1|0">
+   ========================================================= */
+.vhero {
+  position: relative;
+  height: 100vh; height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: #1b1916;
+  color: #fff;
+  isolation: isolate;
+}
+.vhero-media, .vhero-backdrop, .vhero-video, .vhero-shade { position: absolute; inset: 0; }
+.vhero-media { z-index: -2; }
+.vhero-video { width: 100%; height: 100%; object-fit: cover; transition: opacity .35s ease; }
+.js .vhero-video { opacity: 0; }
+.vhero.ready .vhero-video { opacity: 1; }
+/* Blurred still behind the video: covers the frame before the video starts and
+   fills the sides when a portrait video sits on a wide screen. */
+.vhero-backdrop { background: center / cover no-repeat; }
+.vhero.fit .vhero-backdrop { filter: blur(28px) brightness(.62) saturate(1.1); transform: scale(1.25); }
+/* Darkening so the white text always reads, strongest bottom-left where the copy sits */
+.vhero-shade {
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(18,16,14,.85) 0%, rgba(18,16,14,.55) 45%, rgba(18,16,14,0) 72%),
+    linear-gradient(to bottom, rgba(18,16,14,.65) 0%, rgba(18,16,14,0) 28%);
+}
+
+/* Portrait video on a wide screen: the video becomes a tall card on the right,
+   copy on the left, blurred still filling the rest. */
+.vhero.fit .vhero-video {
+  inset: 96px max(24px, calc((100vw - var(--max)) / 2)) 56px auto;
+  width: auto; height: calc(100% - 152px);
+  aspect-ratio: 9 / 16;
+  border-radius: 6px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  object-fit: cover;
+  opacity: 1; /* the poster shows sharp straight away; no blurred-only first second */
+}
+.vhero.fit .vhero-shade { background: linear-gradient(to right, rgba(18,16,14,.6) 0%, rgba(18,16,14,.15) 55%, rgba(18,16,14,0) 100%); }
+
+/* ---------- Copy over the video ---------- */
+.vhero-copy {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding-bottom: calc(clamp(64px, 11vh, 120px) + env(safe-area-inset-bottom));
+}
+.vhero.fit .vhero-copy { top: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 0; }
+.vhero.fit .vhero-copy > * { max-width: min(560px, 46vw); }
+.vhero .eyebrow { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.vhero .eyebrow::before { background: var(--level); }
+.vhero h1 {
+  font-size: clamp(2.7rem, 7.4vw, 6.6rem);
+  line-height: .9;
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(0,0,0,.25);
+  max-width: 12ch;
+}
+.vhero h1 .serif { display: block; color: #eadfcb; font-size: .82em; line-height: 1.05; margin-top: 4px; }
+.vhero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.vhero-cta .btn { min-height: 50px; gap: 0; }
+.vhero .btn:focus-visible { outline-color: #fff; }
+.vhero[data-lock="1"]:not(.done) .vhero-down { visibility: hidden; }
+
+/* Entrance: copy settles in once the video is running (or straight away without it) */
+/* (the reveal animation is a safety net: copy appears after 3s even if the script never runs) */
+.js .vhero-copy .eyebrow, .js .vhero h1, .js .vhero-cta { animation: vhero-reveal .6s ease 3s forwards; opacity: 0; transform: translateY(14px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.vhero.show-copy .eyebrow, .vhero.show-copy h1, .vhero.show-copy .vhero-cta { opacity: 1; transform: none; }
+.vhero.show-copy h1 { transition-delay: .12s; }
+.vhero.show-copy .vhero-cta { transition-delay: .3s; }
+
+/* ---------- Bottom rail: level-line progress, skip / pause, scroll cue ---------- */
+.vhero-rail {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  height: 3px; background: rgba(255,255,255,.18);
+}
+.vhero-progress { display: block; height: 100%; width: 100%; background: var(--level); transform-origin: left; transform: scaleX(0); }
+.vhero-ctrl {
+  position: absolute; right: max(20px, calc((100vw - var(--max)) / 2)); bottom: calc(22px + env(safe-area-inset-bottom));
+  display: flex; gap: 10px; align-items: center;
+}
+.vhero-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  font: 600 .8rem/1 var(--body); letter-spacing: .04em;
+  color: #fff; background: rgba(20,18,16,.42);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.35);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  transition: background .2s, opacity .4s;
+}
+.vhero-btn:hover { background: rgba(20,18,16,.62); }
+.vhero-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.vhero-btn svg { width: 16px; height: 16px; }
+.vhero-btn.round { width: 44px; padding: 0; justify-content: center; }
+.vhero-time { font-variant-numeric: tabular-nums; opacity: .75; font-weight: 500; }
+
+/* Scroll cue: shown in free-scroll pages, and in locked pages once the video ends */
+.vhero-down {
+  position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
+  width: 44px; height: 44px; margin-left: -22px;
+  display: grid; place-items: center; color: #fff; text-decoration: none;
+  opacity: 0; transition: opacity .6s ease .4s;
+}
+.vhero-down svg { width: 26px; height: 26px; animation: nudge 2.2s ease-in-out infinite; }
+@keyframes vhero-reveal { to { opacity: 1; transform: none; } }
+@keyframes nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.vhero.show-copy[data-lock="0"] .vhero-down,
+.vhero.done .vhero-down { opacity: 1; }
+.vhero.done .vhero-skip { opacity: 0; pointer-events: none; }
+.vhero[data-lock="0"] .vhero-skip, .vhero[data-lock="1"] .vhero-pause { display: none; }
+
+/* Locked pages: no scrolling until the video ends (or Skip) */
+html.vlocked, html.vlocked body { overflow: hidden; overscroll-behavior: none; }
+
+/* ---------- Nav sits over the video, white, until you scroll past it ---------- */
+body.over-video .nav:not(.open) { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+/* Once you start scrolling, a dark see-through bar keeps the white menu readable over bright stone */
+body.over-video .nav.scrolled:not(.open) { background: rgba(18,16,14,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+body.over-video .nav:not(.open) .brand-logo { filter: brightness(0) invert(1); }
+body.over-video .nav:not(.open) .nav-links a:not(.btn) { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+body.over-video .nav:not(.open) .nav-links a:not(.btn):hover { color: #fff; }
+body.over-video .nav:not(.open) .nav-links .btn { background: #fff; color: var(--bone); }
+body.over-video .nav:not(.open) .nav-toggle { color: #fff; }
+body.over-video .nav:not(.open) .nav-call { background: #fff; color: var(--bone); }
+.nav, .nav .brand-logo, .nav-links a, .nav-toggle, .nav-call { transition: background .3s ease, color .3s ease, filter .3s ease, border-color .3s ease; }
+
+/* ---------- The projects section after the video ---------- */
+.vhero + .hero { padding-top: clamp(44px, 7vw, 100px); }
+/* The video header already has the quote/call buttons: no second set on the slideshow photo */
+.vhero + .hero .slide-cta { display: none; }
+.vhero + .hero .slide-frame { --cta-h: 0px; }
+.vhero[data-lock="0"] .vhero-progress { transform: scaleX(1); }
+.vhero + .hero .hero-head::after { animation: none; transform: scaleX(1); }
+.vhero + .hero h2 { font-size: clamp(2.1rem, 5vw, 4.4rem); line-height: .92; }
+.vhero + .hero h2 .serif { display: block; color: var(--clay-2); font-size: .82em; line-height: 1.05; margin-top: 4px; }
+
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .vhero h1 { font-size: clamp(4rem, 10vw, 6.6rem); }
+}
+@media (min-width: 701px) {
+  .vhero:not(.fit) .vhero-shade { background:
+    linear-gradient(to top, rgba(18,16,14,.85) 0%, rgba(18,16,14,.55) 45%, rgba(18,16,14,0) 72%),
+    linear-gradient(to right, rgba(18,16,14,.45) 0%, rgba(18,16,14,0) 55%),
+    linear-gradient(to bottom, rgba(18,16,14,.65) 0%, rgba(18,16,14,0) 28%); }
+  .vhero.fit .vhero-video { bottom: 104px; height: calc(100% - 200px); }
+}
+/* Short screens (phone turned sideways): no minimum height, smaller headline */
+@media (max-height: 540px) {
+  .vhero { min-height: 0; }
+  .vhero-copy { padding-bottom: 64px; }
+  .vhero h1 { font-size: clamp(2rem, 9vh, 3rem); }
+  .vhero-cta { margin-top: 14px; }
+}
+@media (max-width: 700px) {
+  .vhero h1 { font-size: clamp(2.6rem, 13vw, 3.6rem); }
+  .vhero-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .vhero-cta .btn { justify-content: center; padding-inline: 10px; white-space: nowrap; font-size: .8rem; }
+  .vhero-copy { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .vhero-ctrl { right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); }
+  .vhero-down { left: 20px; margin-left: 0; }
+  .vhero + .hero { padding-top: 36px; }
+  .vhero + .hero h2 { font-size: 2.15rem; }
+  .vhero + .hero h2 .serif { display: inline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vhero-copy .eyebrow, .vhero h1, .vhero-cta { opacity: 1; transform: none; }
+  .vhero-down svg { animation: none; }
+}
+
+@media print {
+  body.over-video .nav .brand-logo { filter: none; }
+  .vhero-copy { opacity: 1 !important; transform: none !important; }
+  .vhero { height: auto; min-height: 0; padding: 40px 0; background: none; color: inherit; }
+  .vhero-media, .vhero-shade, .vhero-rail, .vhero-ctrl, .vhero-down { display: none !important; }
+  .vhero-copy { position: static; padding: 0; }
+  .vhero h1, .vhero .eyebrow { color: inherit; text-shadow: none; opacity: 1; transform: none; }
+  .vhero h1 .serif { color: var(--clay-2); }
+  .vhero-cta { display: none; }
+}
