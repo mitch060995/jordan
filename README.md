@@ -50,8 +50,11 @@ past projects with photo uploads. Each save commits to GitHub and Cloudflare Pag
 The homepage opens with a full-screen video: the landscape clip on computers and wide screens,
 the portrait clip on phones and tablets held upright. Visitors can scroll past it any time.
 
-- Videos: `videos/hero-landscape-hd.mp4` (1920x1080) and `videos/hero-portrait-hd.mp4` (1080x1920), muted H.264, ~12-15 MB each.
-  Lighter 720p copies (`hero-landscape.mp4`, `hero-portrait.mp4`, ~3.6 MB) are used on slow connections or if HD won't start.
+- Videos, best first (the page picks the first one the device can play smoothly):
+  - `videos/hero-landscape-av1.mp4` (1920x1080) and `videos/hero-portrait-av1.mp4` (1440x2560): AV1, ~26 MB each,
+    for browsers with smooth AV1 playback (phones only with hardware AV1).
+  - `videos/hero-landscape-hd.mp4` (1920x1080, ~40 MB) and `videos/hero-portrait-hd.mp4` (1440x2560, ~33 MB): H.264, plays everywhere.
+  - Lighter 720p copies (`hero-landscape.mp4`, `hero-portrait.mp4`, ~3.6 MB) on slow connections or if a bigger file won't start.
   The `.jpg` stills show while loading, and instead of the video in Low Power Mode.
 - Behaviour: `js/video-hero.js`; styles: `css/video-hero.css`.
 - To change the video, replace those files with the same names (keep them muted MP4/H.264).

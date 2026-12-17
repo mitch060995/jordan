@@ -24,10 +24,21 @@
   let orient = hero.dataset.video;
   if (orient === "auto") orient = isWide() ? "landscape" : "portrait";
   const poster = "videos/hero-" + orient + ".jpg";
-  // Full HD (about 11 MB) normally; the lighter 720p file (about 3.6 MB) on a slow connection.
+  /* Files, best first: AV1 (sharpest for its size) where the device plays it smoothly, then the
+     high-quality MP4 every browser plays, then a lighter 720p MP4 (about 3.6 MB). A slow
+     connection goes straight to the light file. Any file that errors or stalls falls to the next. */
   const conn = navigator.connection || {};
   const slowNet = /(^|-)2g|3g/.test(conn.effectiveType || "");
-  const videoFile = "videos/hero-" + orient + (slowNet ? "" : "-hd") + ".mp4";
+  const base = "videos/hero-" + orient;
+  const files = slowNet ? [base + ".mp4"] : [base + "-hd.mp4", base + ".mp4"];
+  const tall = orient === "portrait";
+  const av1Check = slowNet || !navigator.mediaCapabilities ? Promise.resolve(false) :
+    navigator.mediaCapabilities.decodingInfo({ type: "file", video: {
+      contentType: 'video/mp4; codecs="av01.0.' + (tall ? "12" : "08") + 'M.08"',
+      width: tall ? 1440 : 1920, height: tall ? 2560 : 1080, bitrate: 8000000, framerate: 30 } })
+      // Phones need hardware AV1 (smooth and easy on the battery); computers just need it smooth.
+      .then((r) => r.supported && r.smooth && (r.powerEfficient || isWide()))
+      .catch(() => false);
   video.poster = poster;
   backdrop.style.backgroundImage = "url('" + poster + "')";
 
@@ -142,26 +153,36 @@
     if (loops) { video.currentTime = 0; video.play().catch(() => {}); } else unlock();
   });
   const failed = () => { hero.classList.add("no-video"); unlock(); };
-  // Fallback: if the HD file errors or hasn't really started after a few seconds,
-  // switch to the lighter 720p file before giving up on video altogether.
-  const lightFile = "videos/hero-" + orient + ".mp4";
-  let usingLight = videoFile === lightFile;
-  const toLight = () => {
-    if (usingLight) return false;
-    usingLight = true;
-    video.src = lightFile;
+  // Fallback: if a file errors or hasn't really started after a few seconds, move to the
+  // next one in the list before giving up on video altogether.
+  let pick = 0;
+  const watch = () => {
+    const at = pick;
+    setTimeout(() => { if (video.currentTime < 0.2 && !video.paused) next(at); }, 3500);
+  };
+  // A failing file can report twice (error event and play() rejection): only step down once per file.
+  const next = (from = pick) => {
+    if (from !== pick) return true;
+    if (pick >= files.length - 1) return false;
+    pick++;
+    video.src = files[pick];
     video.load();
-    video.play().catch(failed);
+    const at = pick;
+    video.play().catch((e) => { if (e && e.name === "AbortError") return; if (!next(at)) failed(); });
+    if (pick < files.length - 1) watch();
     return true;
   };
-  video.addEventListener("error", () => { if (!toLight()) failed(); });
+  video.addEventListener("error", () => { if (video.getAttribute("src") && !next()) failed(); });
   if (autoplay) {
-    video.src = videoFile;
     video.muted = true;
-    const p = video.play();
-    // Low Power Mode etc. refuse autoplay outright (NotAllowedError): show the still. Anything else: try the light file.
-    if (p && p.catch) p.catch((e) => { if (e && e.name === "NotAllowedError") failed(); else if (!toLight()) failed(); });
-    setTimeout(() => { if (!usingLight && video.currentTime < 0.2 && !video.paused) toLight(); }, 3500);
+    av1Check.then((av1) => {
+      if (av1) files.unshift(base + "-av1.mp4");
+      video.src = files[0];
+      const p = video.play();
+      // Low Power Mode etc. refuse autoplay outright (NotAllowedError): show the still. Anything else: try the next file.
+      if (p && p.catch) p.catch((e) => { if (e && e.name === "NotAllowedError") failed(); else if (!next(0)) failed(); });
+      if (files.length > 1) watch();
+    });
   } else {
     hero.classList.add("no-video");
     showCopy();
@@ -178,7 +199,7 @@
         : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
     };
     pause.addEventListener("click", () => {
-      if (!video.src) video.src = videoFile;
+      if (!video.getAttribute("src")) video.src = files[pick];
       userPaused = !userPaused;
       if (userPaused) video.pause(); else video.play().catch(() => {});
       label();
