@@ -1,5 +1,5 @@
 /* =========================================================
-   Full-screen video header (homepage options, see video-options.html)
+   Full-screen video header on the homepage
    data-video: "portrait" | "landscape" | "auto" (landscape on wide screens, portrait on phones)
    data-lock:  "1" = page can't scroll until the video has played through (Skip always available)
                "0" = video loops quietly behind the header, scroll whenever you like

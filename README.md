@@ -45,18 +45,16 @@ past projects with photo uploads. Each save commits to GitHub and Cloudflare Pag
 5. Optional, after the domain is live: Cloudflare dashboard → the domain → *Images → Transformations* →
    enable, then set `imageCdn: "cloudflare"` in `js/config.js` so photos are resized for phones.
 
-## Homepage video options (being chosen)
+## Homepage video header
 
-`video-options.html` links to five versions of the homepage with a full-screen video header
-(`home-video-1.html` to `home-video-5.html`): portrait or landscape video, and either
-"plays through before you can scroll" or "scroll any time". They are marked noindex.
+The homepage opens with a full-screen video: the landscape clip on computers and wide screens,
+the portrait clip on phones and tablets held upright. Visitors can scroll past it any time.
 
 - Videos: `videos/hero-landscape-hd.mp4` (1920x1080) and `videos/hero-portrait-hd.mp4` (1080x1920), muted H.264, ~12-15 MB each.
-  Lighter 720p copies (`hero-landscape.mp4`, `hero-portrait.mp4`, ~3.6 MB) are used on slow connections. `.jpg` stills show while loading.
+  Lighter 720p copies (`hero-landscape.mp4`, `hero-portrait.mp4`, ~3.6 MB) are used on slow connections or if HD won't start.
+  The `.jpg` stills show while loading, and instead of the video in Low Power Mode.
 - Behaviour: `js/video-hero.js`; styles: `css/video-hero.css`.
-- The pages are generated from `index.html`: after changing the homepage run
-  `python tools/make-video-previews.py` then `python tools/stamp-assets.py`.
-- Once the client picks one, make it the real `index.html` and delete the other options.
+- To change the video, replace those files with the same names (keep them muted MP4/H.264).
 
 ## Before going live
 0. **Business name.** "Align Tiling" is already registered as a company (ALIGN TILING PTY LTD, QLD 4214) and
