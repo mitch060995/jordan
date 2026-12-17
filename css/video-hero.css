@@ -20,12 +20,17 @@
    fills the sides when a portrait video sits on a wide screen. */
 .vhero-backdrop { background: center / cover no-repeat; }
 .vhero.fit .vhero-backdrop { filter: blur(28px) brightness(.62) saturate(1.1); transform: scale(1.25); }
-/* Darkening so the white text always reads, strongest bottom-left where the copy sits */
+/* Readability without dulling the video. Instead of darkening the whole frame, shade only
+   where something sits on it: a slim shade at the top (as tall as the menu), a soft-edged
+   shade fitted to the headline block, letter-tight text shadows, and smoked backings on the
+   buttons. The rest of the video is left untouched: true stone colour, no grading and no
+   added grain (the footage already has natural grain). */
 .vhero-shade {
   z-index: -1;
   background:
-    linear-gradient(to top, rgba(18,16,14,.85) 0%, rgba(18,16,14,.55) 45%, rgba(18,16,14,0) 72%),
-    linear-gradient(to bottom, rgba(18,16,14,.65) 0%, rgba(18,16,14,0) 28%);
+    /* a touch more behind the logo's fine lines */
+    radial-gradient(ellipse 380px 150px at calc(max(20px, (100vw - var(--max)) / 2) + 70px) 20px, rgba(18,16,14,.32), rgba(18,16,14,0)),
+    linear-gradient(to bottom, rgba(18,16,14,.6) 0, rgba(18,16,14,.32) 64px, rgba(18,16,14,.1) 120px, rgba(18,16,14,0) 160px);
 }
 
 /* Portrait video on a wide screen: the video becomes a tall card on the right,
@@ -39,7 +44,52 @@
   object-fit: cover;
   opacity: 1; /* the poster shows sharp straight away; no blurred-only first second */
 }
-.vhero.fit .vhero-shade { background: linear-gradient(to right, rgba(18,16,14,.6) 0%, rgba(18,16,14,.15) 55%, rgba(18,16,14,0) 100%); }
+.vhero.fit .vhero-text::before { bottom: -150px; right: -120px;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+          mask-image: linear-gradient(to bottom, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); }
+
+/* ---------- Shading and shadows that keep everything readable ---------- */
+.vhero {
+  --vh-shade: 18,16,14;          /* the charcoal used for every shade */
+  --vh-pool: .6;                 /* how dark it gets right behind the words */
+  --vh-fade-x: 520px;
+  --vh-fade-y: 210px;
+  --vh-shadow-small: 0 0 2px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5), 0 0 12px rgba(0,0,0,.45);
+  --vh-shadow-large: 0 0 3px rgba(0,0,0,.28), 0 2px 10px rgba(0,0,0,.32), 0 4px 34px rgba(0,0,0,.3);
+}
+/* The words sit in one block; its shade is fitted to it: full strength behind the words,
+   out to the screen's left and bottom edges, fading softly above the eyebrow and past the
+   right end of the headline. The rest of the frame is not shaded. */
+.vhero-text { position: relative; }
+@media (min-width: 701px) { .vhero-text { width: fit-content; max-width: 100%; } }
+.vhero-text::before {
+  content: "";
+  position: absolute; z-index: -1; pointer-events: none;
+  /* --vh-fade-x / --vh-fade-y: how far the shade takes to fade out past the words (eased) */
+  top: calc(-1 * var(--vh-fade-y) - 10px); bottom: -60vh; left: -100vw; right: calc(-1 * var(--vh-fade-x) - 24px);
+  background: linear-gradient(to left, rgba(var(--vh-shade),calc(var(--vh-pool) * 0)) calc(var(--vh-fade-x) * 0), rgba(var(--vh-shade),calc(var(--vh-pool) * 0.04)) calc(var(--vh-fade-x) * 0.15), rgba(var(--vh-shade),calc(var(--vh-pool) * 0.13)) calc(var(--vh-fade-x) * 0.3), rgba(var(--vh-shade),calc(var(--vh-pool) * 0.3)) calc(var(--vh-fade-x) * 0.45), rgba(var(--vh-shade),calc(var(--vh-pool) * 0.52)) calc(var(--vh-fade-x) * 0.6), rgba(var(--vh-shade),calc(var(--vh-pool) * 0.76)) calc(var(--vh-fade-x) * 0.75), rgba(var(--vh-shade),calc(var(--vh-pool) * 0.93)) calc(var(--vh-fade-x) * 0.9), rgba(var(--vh-shade),calc(var(--vh-pool) * 1)) calc(var(--vh-fade-x) * 1));
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0) calc(var(--vh-fade-y) * 0), rgba(0,0,0,0.04) calc(var(--vh-fade-y) * 0.15), rgba(0,0,0,0.13) calc(var(--vh-fade-y) * 0.3), rgba(0,0,0,0.3) calc(var(--vh-fade-y) * 0.45), rgba(0,0,0,0.52) calc(var(--vh-fade-y) * 0.6), rgba(0,0,0,0.76) calc(var(--vh-fade-y) * 0.75), rgba(0,0,0,0.93) calc(var(--vh-fade-y) * 0.9), rgba(0,0,0,1) calc(var(--vh-fade-y) * 1));
+          mask-image: linear-gradient(to bottom, rgba(0,0,0,0) calc(var(--vh-fade-y) * 0), rgba(0,0,0,0.04) calc(var(--vh-fade-y) * 0.15), rgba(0,0,0,0.13) calc(var(--vh-fade-y) * 0.3), rgba(0,0,0,0.3) calc(var(--vh-fade-y) * 0.45), rgba(0,0,0,0.52) calc(var(--vh-fade-y) * 0.6), rgba(0,0,0,0.76) calc(var(--vh-fade-y) * 0.75), rgba(0,0,0,0.93) calc(var(--vh-fade-y) * 0.9), rgba(0,0,0,1) calc(var(--vh-fade-y) * 1));
+}
+/* It appears with the words (and like them, after 3 s even if the script never runs). */
+.js .vhero-text::before { opacity: 0; transition: opacity .8s ease; animation: vhero-pool .6s ease 3s forwards; }
+.vhero.show-copy .vhero-text::before { opacity: 1; }
+@keyframes vhero-pool { to { opacity: 1; } }
+/* Call: a smoked, frosted backing instead of a see-through outline over pale stone */
+.vhero .btn.glass {
+  background: rgba(var(--vh-shade),.55);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15);
+  box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.8);
+}
+.vhero .btn.glass:hover { background: rgba(var(--vh-shade),.72); }
+.vhero .btn.light { box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+/* Pause and scroll cue */
+.vhero-btn { background: rgba(var(--vh-shade),.55); box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.vhero-btn:hover { background: rgba(var(--vh-shade),.72); }
+.vhero-down svg { filter: drop-shadow(0 0 1px rgba(0,0,0,.7)) drop-shadow(0 1px 3px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(0,0,0,.45)); }
+/* Phones: the words span the width, so the shade does too; it starts closer above the eyebrow. */
+@media (max-width: 700px) { .vhero { --vh-fade-y: 110px; } }
+@media (max-height: 540px) { .vhero { --vh-fade-y: 64px; --vh-fade-x: 360px; } }
 
 /* ---------- Copy over the video ---------- */
 .vhero-copy {
@@ -47,14 +97,14 @@
   padding-bottom: calc(clamp(64px, 11vh, 120px) + env(safe-area-inset-bottom));
 }
 .vhero.fit .vhero-copy { top: 0; display: flex; flex-direction: column; justify-content: center; padding-bottom: 0; }
-.vhero.fit .vhero-copy > * { max-width: min(560px, 46vw); }
-.vhero .eyebrow { color: #fff; text-shadow: 0 1px 12px rgba(0,0,0,.45); }
+.vhero.fit .vhero-text > * { max-width: min(560px, 46vw); }
+.vhero .eyebrow { color: #fff; text-shadow: var(--vh-shadow-small); }
 .vhero .eyebrow::before { background: var(--level); }
 .vhero h1 {
   font-size: clamp(2.7rem, 7.4vw, 6.6rem);
   line-height: .9;
   color: #fff;
-  text-shadow: 0 2px 30px rgba(0,0,0,.25);
+  text-shadow: var(--vh-shadow-large);
   max-width: 12ch;
 }
 .vhero h1 .serif { display: block; color: #eadfcb; font-size: .82em; line-height: 1.05; margin-top: 4px; }
@@ -118,11 +168,11 @@ html.vlocked, html.vlocked body { overflow: hidden; overscroll-behavior: none; }
 body.over-video .nav:not(.open) { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
 /* Once you start scrolling, a dark see-through bar keeps the white menu readable over bright stone */
 body.over-video .nav.scrolled:not(.open) { background: rgba(18,16,14,.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-body.over-video .nav:not(.open) .brand-logo { filter: brightness(0) invert(1); }
-body.over-video .nav:not(.open) .nav-links a:not(.btn) { color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+body.over-video .nav:not(.open) .brand-logo { filter: brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,.6)) drop-shadow(0 1px 3px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(0,0,0,.4)); }
+body.over-video .nav:not(.open) .nav-links a:not(.btn) { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.6), 0 0 12px rgba(0,0,0,.4); }
 body.over-video .nav:not(.open) .nav-links a:not(.btn):hover { color: #fff; }
 body.over-video .nav:not(.open) .nav-links .btn { background: #fff; color: var(--bone); }
-body.over-video .nav:not(.open) .nav-toggle { color: #fff; }
+body.over-video .nav:not(.open) .nav-toggle { color: #fff; filter: drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 8px rgba(0,0,0,.3)); }
 body.over-video .nav:not(.open) .nav-call { background: #fff; color: var(--bone); }
 .nav, .nav .brand-logo, .nav-links a, .nav-toggle, .nav-call { transition: background .3s ease, color .3s ease, filter .3s ease, border-color .3s ease; }
 
@@ -140,10 +190,6 @@ body.over-video .nav:not(.open) .nav-call { background: #fff; color: var(--bone)
   .vhero h1 { font-size: clamp(4rem, 10vw, 6.6rem); }
 }
 @media (min-width: 701px) {
-  .vhero:not(.fit) .vhero-shade { background:
-    linear-gradient(to top, rgba(18,16,14,.85) 0%, rgba(18,16,14,.55) 45%, rgba(18,16,14,0) 72%),
-    linear-gradient(to right, rgba(18,16,14,.45) 0%, rgba(18,16,14,0) 55%),
-    linear-gradient(to bottom, rgba(18,16,14,.65) 0%, rgba(18,16,14,0) 28%); }
   .vhero.fit .vhero-video { bottom: 104px; height: calc(100% - 200px); }
 }
 /* Short screens (phone turned sideways): no minimum height, smaller headline */
@@ -166,7 +212,7 @@ body.over-video .nav:not(.open) .nav-call { background: #fff; color: var(--bone)
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vhero-copy .eyebrow, .vhero h1, .vhero-cta { opacity: 1; transform: none; }
+  .vhero-copy .eyebrow, .vhero h1, .vhero-cta, .vhero-text::before { opacity: 1; transform: none; }
   .vhero-down svg { animation: none; }
 }
 
@@ -174,7 +220,7 @@ body.over-video .nav:not(.open) .nav-call { background: #fff; color: var(--bone)
   body.over-video .nav .brand-logo { filter: none; }
   .vhero-copy { opacity: 1 !important; transform: none !important; }
   .vhero { height: auto; min-height: 0; padding: 40px 0; background: none; color: inherit; }
-  .vhero-media, .vhero-shade, .vhero-rail, .vhero-ctrl, .vhero-down { display: none !important; }
+  .vhero-media, .vhero-shade, .vhero-rail, .vhero-ctrl, .vhero-down, .vhero-text::before { display: none !important; }
   .vhero-copy { position: static; padding: 0; }
   .vhero h1, .vhero .eyebrow { color: inherit; text-shadow: none; opacity: 1; transform: none; }
   .vhero h1 .serif { color: var(--clay-2); }
